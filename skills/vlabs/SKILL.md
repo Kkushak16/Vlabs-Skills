@@ -25,8 +25,9 @@ exp-<experiment-name-in-kebab-case>/
   images/              the pictures shown in the theory and procedure
   simulation/
     index.html
-    css/main.css
-    js/main.js         split into more files when it gets long
+    css/bench.css      copied from the example
+    js/kit.js          copied from the example
+    js/physics.js      js/apparatus.js      js/main.js
     images/            only if the simulation uses pictures
 ```
 
@@ -34,7 +35,7 @@ Do not create `references.md` or `contributors.md`; a reference goes at the end 
 
 If the repository follows the official template, the same files live in `experiment/`. If the lab has a README table of experiments, add or update the row.
 
-`SKILL_DIR/example/exp-verification-of-ohms-law/` is a finished experiment that passes every check. Look at it before you write your first one. Copy its standard, not its text or layout.
+`SKILL_DIR/example/exp-verification-of-ohms-law/` is a finished experiment that passes every check. Look at it before you write your first one. Match its standard, and reuse its `css/bench.css` and `js/kit.js`. Do not copy its text or apparatus.
 
 ## Workflow
 
@@ -42,16 +43,19 @@ Track the seven steps as a task list. Do not start a step until the one before i
 
 ### 1. Intake
 
-Read the target folder and one finished experiment beside it. Then ask for everything still missing, **in one message**:
+Read the target folder, everything the user has sent, and one finished experiment beside it. Then ask for what is still missing, **in one message**. Never ask for something you already have:
 
-1. The experiment's exact name, and the lab or course it belongs to.
-2. Any theory, manual, book, link or PDF to work from.
-3. How the simulation should work, if they have an idea.
-4. Photos or diagrams of the apparatus, and pictures for the theory. Or should you draw them?
+| Ask | Only if |
+|---|---|
+| "What is the exact name of the experiment, and which lab is it for?" | the message and the folder do not say |
+| "Do you have a photo or diagram of the apparatus? I will turn it into the simulation." | no image was attached, linked or found in the folder |
+| "Describe your simulation, or say *make it on your own*." | the user has not described it or said so |
 
-Use plain words: the user may be a student who has never used an AI agent. Tell them they can answer "make it on your own".
+Add one line: they may also send a theory, manual, book or link to work from.
 
-Wait for the answer about the name and the images. If the user says "make it on your own", or has already said so, draw the images yourself and do not ask again. Everything else has a default: research it, and state what you assumed.
+Use plain words: the user may be a student who has never used an AI agent. **If nothing in the table is missing, ask nothing and start.** "Make it on your own" answers both the image and the description: design the simulation and draw the images yourself, and do not ask again. Everything else has a default: research it, and state what you assumed.
+
+An image the user gave is the design of the simulation. `rules/simulation.md` says how to build from it.
 
 If a file already holds the user's own text, that text is source material. Expand and correct it; never throw it away silently.
 
@@ -77,7 +81,7 @@ Write `pretest.json` and `posttest.json` from the finished `theory.md`, not from
 
 ### 6. Simulation
 
-Read `SKILL_DIR/rules/simulation.md` now, then build. The order of authority is: the user's description, then `procedure.md`, then the theory. The equations and constants in the code are the ones in `theory.md`.
+Read `SKILL_DIR/rules/simulation.md` now, then build. The order of authority is: the user's image and description, then `procedure.md`, then the theory. The equations and constants in the code are the ones in `theory.md`.
 
 ### 7. Verify, and repeat until clean
 
@@ -109,6 +113,8 @@ Do not commit or push unless they ask.
 | "The checker passes, so the simulation works." | The checker does not run it. Play it through. |
 | "The user's theory is from their teacher, so it is right." | Check it against two sources anyway. |
 | "The step has a Confirm button, so it is interactive." | The student must operate the apparatus. Read `rules/simulation.md` again. |
+| "It works, the drawing can stay simple." | Put your screenshot beside the example's. Flat boxes and still pictures are not finished. |
+| "The user's image is just for reference." | It is the design. Compare your bench with it part by part. |
 | "This reference probably exists." | Open it. Leave it out if you cannot. |
 | "The question is about the topic, so it matches the theory." | The answer must be written in a numbered section. |
 | "I changed a few words from the other lab's page." | Write from your own notes with your own structure and example. |

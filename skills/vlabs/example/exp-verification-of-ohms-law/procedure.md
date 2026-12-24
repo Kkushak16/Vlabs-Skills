@@ -1,3 +1,8 @@
+### Setting up the bench
+
+1. Choose **Lab 1** or **Lab 2**.
+2. Place the five parts on the bench: click each dashed outline, or use the buttons above it.
+
 ### Connections
 
 1. Set the supply to 0 V and leave the key open.
@@ -9,9 +14,9 @@
 
 In the simulation, drag from one terminal to another, or select one and then the other. Select a wire to remove it.
 
-### Readings
+### Readings for lab 1: unknown resistor
 
-1. Close the key.
+1. Switch the power on and close the key.
 2. Turn the supply up to about 1 V. Both meters must show positive values. If one is negative, exchange its leads.
 3. Press **Record reading**.
 4. Repeat at five or more voltages spread between 1 V and 10 V.
@@ -27,14 +32,27 @@ If the ammeter's fuse melts, open the key, correct the wiring and press **Replac
 | 4 | | |
 | 5 | | |
 
-### Calculation
+### Readings for lab 2: nichrome wire
 
-1. Look at the graph of V against I and decide whether the points lie on a straight line through the origin.
+1. Switch the power on, close the key and set about 5 V.
+2. Set the length L to 0.20 m and press **Record reading**.
+3. Repeat at four or more lengths up to 1.00 m. The table shows R = V / I for each.
+
+### Calculation for lab 1
+
+1. Open **Graph and result**. Look at the graph of V against I and decide whether the points lie on a straight line through the origin.
 2. Choose two readings far apart and convert their currents to amperes.
 3. Calculate R = (V₂ − V₁) / (I₂ − I₁).
 4. Enter the value in the simulation and press **Check result**.
+
+### Calculation for lab 2
+
+1. Open **Graph and result** and choose two readings far apart.
+2. Calculate the slope (R₂ − R₁) / (L₂ − L₁) in Ω/m.
+3. Multiply the slope by A = 7.85 × 10⁻⁹ m<sup>2</sup>, enter ρ and press **Check result**.
 
 ### Shutdown
 
 1. Turn the supply down to 0 V.
 2. Open the key.
+3. Switch the power off.

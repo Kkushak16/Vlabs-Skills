@@ -170,6 +170,23 @@
       },
       "correctAnswer": "b",
       "difficulty": "intermediate"
+    },
+    {
+      "question": "The graph of R against L for a wire of area 7.85 × 10⁻⁹ m² has a slope of 140 Ω/m. What is the resistivity?",
+      "answers": {
+        "a": "1.78 × 10¹⁰ Ω·m",
+        "b": "5.6 × 10⁻¹¹ Ω·m",
+        "c": "140 Ω·m",
+        "d": "1.10 × 10⁻⁶ Ω·m"
+      },
+      "explanations": {
+        "a": "Incorrect. That is the slope divided by the area.",
+        "b": "Incorrect. That is the area divided by the slope.",
+        "c": "Incorrect. That is the slope itself, which is ρ / A.",
+        "d": "Correct. ρ = slope × A = 140 × 7.85 × 10⁻⁹. (Theory, Section 5.2)"
+      },
+      "correctAnswer": "d",
+      "difficulty": "intermediate"
     }
   ]
 }

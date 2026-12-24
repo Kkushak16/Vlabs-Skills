@@ -167,11 +167,15 @@ if (!indexHtml) error("simulation/index.html", "missing");
 else {
   const files = filesUnder(simulation);
   const code = { html: "", css: "", js: "" };
+  let ownCode = ""; // without the copied kit, which has motion and shading whether used or not
   for (const file of files) {
     const extension = file.split(".").pop().toLowerCase();
     const label = relative(root, file).replace(/\\/g, "/");
-    if (extension in code) code[extension] += readFileSync(file, "utf8") + "\n";
-    else if (!/^(png|jpe?g|svg|webp|gif|mp3|wav|woff2?|gitkeep|md)$/.test(extension)) error(label, "only HTML, CSS, JS and media files belong in simulation/");
+    if (extension in code) {
+      const text = readFileSync(file, "utf8") + "\n";
+      code[extension] += text;
+      if (!["kit.js", "bench.css"].includes(basename(file))) ownCode += text;
+    } else if (!/^(png|jpe?g|svg|webp|gif|mp3|wav|woff2?|gitkeep|md)$/.test(extension)) error(label, "only HTML, CSS, JS and media files belong in simulation/");
     if (extension === "js") {
       const result = spawnSync(process.execPath, ["--check", file], { encoding: "utf8" });
       if (result.status) error(label, `syntax error: ${result.stderr.match(/\w*Error: .*/)?.[0] ?? "does not parse"}`);
@@ -187,7 +191,9 @@ else {
   for (let i = 0; i < 5 && background?.startsWith("var("); i++) background = variables[background.match(/--[\w-]+/)[0]];
   if (!/^(#fff(fff)?|white|rgb\(\s*255\s*,?\s*255\s*,?\s*255\s*\))$/i.test(background ?? "")) error("simulation", `body background is ${background ?? "not set"}, it must be white`);
   if (!/addEventListener|\bon\w+\s*=/.test(code.js + code.html)) error("simulation", "no event handlers; the student has nothing to operate");
-  if (!/<(table|canvas|svg)\b/i.test(code.html + code.js)) warn("simulation", "no apparatus drawing, graph or table found");
+  if (!/<(canvas|svg)\b/i.test(code.html + code.js)) error("simulation", "no apparatus is drawn; the bench needs a canvas or SVG");
+  if (!/Kit\.stage\(|requestAnimationFrame|@keyframes|<animate/.test(ownCode)) error("simulation", "nothing moves; animate the apparatus from its state");
+  if (!/Kit\.(metal|wood|glass|liquid|panel|gradient)\(|create(Linear|Radial)Gradient|<(linear|radial)Gradient|drawImage\(|<image\b/.test(ownCode)) error("simulation", "the apparatus is flat; shade its parts, for example with js/kit.js");
   if (!/reset/i.test(code.html + code.js)) error("simulation", "has no reset control");
 }
 

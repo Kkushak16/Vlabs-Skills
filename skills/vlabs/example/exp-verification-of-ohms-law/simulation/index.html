@@ -4,87 +4,109 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Verification of Ohm's Law</title>
-  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/bench.css">
 </head>
 <body>
-  <main>
-    <section class="bench" aria-labelledby="bench-title">
-      <header>
-        <h1 id="bench-title">Apparatus</h1>
-        <button type="button" id="reset">Reset experiment</button>
-      </header>
-      <p class="task"><strong id="task-count"></strong> <span id="task" aria-live="polite"></span></p>
-      <p class="scroll-hint">Swipe the apparatus sideways to reach the meters and the resistor.</p>
-      <div class="bench-scroll">
-        <svg id="circuit" viewBox="0 0 760 400" role="group" aria-label="Circuit bench. Select two terminals to join them with a wire.">
-          <g class="body">
-            <rect x="24" y="190" width="150" height="150" rx="8"/>
-            <rect class="screen" x="44" y="208" width="110" height="38" rx="4"/>
-            <text class="digits" x="99" y="234" id="supply-display">0.0 V</text>
-            <circle class="knob" cx="99" cy="284" r="24"/>
-            <path id="knob-mark" d="M99 284V264"/>
-            <text x="99" y="364">DC supply</text>
-          </g>
-          <g id="key" class="key" role="button" tabindex="0" aria-pressed="false" aria-label="Plug key">
-            <rect x="222" y="40" width="156" height="70" rx="8"/>
-            <path id="key-arm" d="M250 80H350"/>
-            <text x="300" y="30" id="key-label">Key (open)</text>
-          </g>
-          <g class="body">
-            <rect x="420" y="40" width="140" height="80" rx="8"/>
-            <rect class="screen" x="434" y="50" width="112" height="36" rx="4"/>
-            <text class="digits" x="490" y="75" id="ammeter-display">0.0 mA</text>
-            <text x="490" y="30">Ammeter</text>
-          </g>
-          <g class="body">
-            <rect x="600" y="40" width="140" height="80" rx="8"/>
-            <rect class="screen" x="614" y="50" width="112" height="36" rx="4"/>
-            <text class="digits" x="670" y="75" id="voltmeter-display">0.00 V</text>
-            <text x="670" y="30">Voltmeter</text>
-          </g>
-          <g class="body">
-            <path class="lead" d="M470 300H710"/>
-            <rect x="520" y="282" width="140" height="36" rx="10"/>
-            <text x="590" y="306">Resistor R</text>
-          </g>
-          <g id="wires"></g>
-          <path id="ghost-wire" class="ghost" hidden></path>
-          <g id="terminals"></g>
-        </svg>
-      </div>
-      <div class="controls">
-        <label for="voltage">Supply voltage <output id="voltage-value" for="voltage">0.0 V</output></label>
-        <input id="voltage" type="range" min="0" max="10" step="0.1" value="0">
-        <button type="button" id="replace-fuse" hidden>Replace fuse</button>
-        <button type="button" id="reset-supply" hidden>Reset supply</button>
-        <button type="button" id="remove-wires">Remove all wires</button>
-      </div>
-      <p id="message" class="message" role="status"></p>
-    </section>
+  <div class="app">
+    <header class="top">
+      <span><button type="button" id="switch-lab">Switch lab</button></span>
+      <div><h1>Verification of Ohm's Law</h1><p id="lab-name"></p></div>
+    </header>
 
-    <section class="results" aria-labelledby="table-title">
-      <header>
-        <h2 id="table-title">Observations</h2>
+    <aside class="side card" aria-label="Experiment controls">
+      <h2>Experiment controls</h2>
+      <section>
+        <h3>Supply</h3>
+        <div class="field">
+          <label for="voltage">Supply voltage (V)</label><output id="voltage-value"></output>
+          <input id="voltage" type="range" min="0" max="10" step="0.1">
+        </div>
+        <button type="button" id="power" aria-pressed="false">Power: off</button>
+        <button type="button" id="key" aria-pressed="false">Key: open</button>
+      </section>
+      <section id="wire-controls">
+        <h3>Nichrome wire</h3>
+        <div class="field">
+          <label for="length">Length used (L)</label><output id="length-value"></output>
+          <input id="length" type="range" min="0.2" max="1" step="0.05">
+          <small>Diameter 0.10 mm<br>Area A = 7.85 × 10⁻⁹ m²</small>
+        </div>
+      </section>
+      <section>
+        <h3>Actions and data</h3>
         <button type="button" id="record" class="primary">Record reading</button>
-      </header>
-      <div class="table-box">
-        <table>
-          <thead><tr><th scope="col">No.</th><th scope="col">V (V)</th><th scope="col">I (mA)</th><th scope="col"><span class="hidden-label">Delete</span></th></tr></thead>
-          <tbody id="readings"></tbody>
-        </table>
-        <p id="no-readings" class="empty">Your readings appear here and on the graph.</p>
+        <button type="button" id="open-graph">Graph and result</button>
+        <label class="check"><input type="checkbox" id="show-electrons" checked> Show electrons</label>
+        <button type="button" id="reset">Reset experiment</button>
+      </section>
+    </aside>
+
+    <main class="main">
+      <div class="banner card" id="banner" role="status">
+        <div class="words"><strong></strong><span></span></div>
+        <span class="pill" id="progress"></span><i></i>
       </div>
-      <h2>V–I graph</h2>
-      <svg id="graph" viewBox="0 0 440 270" role="img" aria-label="Graph of the recorded voltages against the recorded currents"></svg>
-      <form id="answer-form">
-        <label for="answer">Resistance from the slope (Ω)</label>
+      <div class="metrics">
+        <div class="card"><p>Voltmeter (V)</p><strong id="m-volts"></strong></div>
+        <div class="card"><p>Ammeter (I)</p><strong id="m-amps"></strong></div>
+        <div class="card"><p>Power (P = V × I)</p><strong id="m-power"></strong></div>
+        <div class="card"><p>Electrons per second</p><strong id="m-electrons"></strong></div>
+        <div class="card"><p>Readings recorded</p><strong id="m-count"></strong></div>
+      </div>
+      <div class="tools card">
+        <span id="place-tools" class="tools-group"></span>
+        <span id="wire-tools">
+          <label for="wire-from">Wire from</label> <select id="wire-from"></select>
+          <label for="wire-to">to</label> <select id="wire-to"></select>
+          <button type="button" id="wire-button">Connect</button>
+          <button type="button" id="wire-clear">Remove all wires</button>
+        </span>
+        <span class="end">
+          <button type="button" id="replace-fuse" class="next">Replace fuse</button>
+          <button type="button" id="reset-supply" class="next">Reset supply</button>
+        </span>
+      </div>
+      <div class="stage card">
+        <canvas id="bench" role="img" aria-label="Laboratory bench. Every action on the bench is also available in the controls."></canvas>
+        <div class="chips"><span class="pill" id="formula"></span></div>
+      </div>
+    </main>
+  </div>
+
+  <dialog id="lab-dialog" aria-labelledby="lab-dialog-title">
+    <header><div><h2 id="lab-dialog-title">Choose an experiment</h2><p>Set up the bench, wire the circuit, take readings and find the result.</p></div></header>
+    <div class="labs">
+      <article class="card"><small>Lab 1</small><h3>Resistance of an unknown resistor</h3><p>Measure V and I at several voltages, test whether the graph is a straight line, and find R from its slope.</p><small>Graph: V against I</small><button type="button" class="primary" data-lab="1">Start lab 1</button></article>
+      <article class="card"><small>Lab 2</small><h3>Resistivity of a wire</h3><p>Slide the contact along a nichrome wire, measure its resistance at several lengths, and find the resistivity ρ.</p><small>Graph: R against L</small><button type="button" class="primary" data-lab="2">Start lab 2</button></article>
+    </div>
+  </dialog>
+
+  <dialog id="graph-dialog" aria-labelledby="graph-title">
+    <header>
+      <div><h2 id="graph-title"></h2><p id="graph-hint"></p></div>
+      <button type="button" id="save-png">Save PNG</button>
+      <button type="button" id="save-csv">Export CSV</button>
+      <button type="button" id="close-graph">Back to the bench</button>
+    </header>
+    <div role="tablist" aria-label="View">
+      <button type="button" role="tab" id="tab-graph" aria-controls="panel-graph" aria-selected="true">Graph</button>
+      <button type="button" role="tab" id="tab-table" aria-controls="panel-table" aria-selected="false">Observation table</button>
+    </div>
+    <div role="tabpanel" id="panel-graph" aria-labelledby="tab-graph"><canvas id="graph" role="img" aria-label="Graph of the recorded readings. The values are in the observation table."></canvas></div>
+    <div role="tabpanel" id="panel-table" aria-labelledby="tab-table" hidden><div class="table"><table><thead id="table-head"></thead><tbody id="table-body"></tbody></table><p class="empty" id="table-empty">No readings yet. Record them on the bench.</p></div></div>
+    <footer>
+      <form class="result" id="answer-form">
+        <label for="answer" id="answer-label"></label>
         <input id="answer" type="number" min="0" step="any" required>
-        <button type="submit">Check result</button>
+        <button type="submit" class="primary">Check result</button>
         <p id="answer-message" role="status"></p>
       </form>
-    </section>
-  </main>
+    </footer>
+  </dialog>
+
+  <script src="js/kit.js"></script>
   <script src="js/physics.js"></script>
+  <script src="js/apparatus.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

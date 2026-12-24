@@ -32,10 +32,12 @@ const defects = [
   ["pretest.json", (t) => t.replace("(Theory, Section 2.1)", "(Theory, Section 8)"), /Section 8, which does not exist/],
   ["pretest.json", (t) => t.replace(" (Theory, Section 2.1)", ""), /must end with/],
   ["posttest.json", (t) => t.replace('"correctAnswer": "c"', '"correctAnswer": "e"'), /not one of its answers/],
-  ["simulation/css/main.css", (t) => t.replace("background: #ffffff", "background: #111"), /must be white/],
-  ["simulation/index.html", (t) => t.replace("css/main.css", "main.css"), /main\.css not found/],
+  ["simulation/css/bench.css", (t) => t.replace("background: #ffffff", "background: #111"), /must be white/],
+  ["simulation/index.html", (t) => t.replace("css/bench.css", "bench.css"), /bench\.css not found/],
   ["simulation/index.html", (t) => t.replace("js/main.js", "https://cdn.example.com/x.js"), /from the network/],
   ["simulation/js/main.js", (t) => t + "\nconst = 1;\n", /syntax error/],
+  ["simulation/js/main.js", (t) => t.replace("Kit.stage(", "Object("), /nothing moves/],
+  ["simulation/js/apparatus.js", (t) => t.replace(/Kit\.(metal|wood|glass|liquid|panel|gradient)\(/g, "Kit.box("), /apparatus is flat/],
 ];
 for (const [file, change, expected] of defects) {
   const folder = mkdtempSync(join(tmpdir(), "vlabs-"));
@@ -83,6 +85,9 @@ near(solve(wires, { keyClosed: false }).ammeter, 0);
 near(solve([["S+", "A+"], ["A-", "S-"]]).ammeter, 10); // ammeter across the supply
 near(solve([["S+", "V-"], ["S-", "V+"]]).voltmeter, -10); // reversed voltmeter
 near(solve([]).voltmeter, 0);
+for (const amps of solve(wires).wires.slice(0, 4)) near(Math.abs(amps), 0.1); // the loop's wires carry the loop's current
+near(solve(wires).specimen, 0.1);
+near(physics.wireResistance(1e-6, 0.5, 1e-4), 63.66); // ρL / A by hand
 assert.equal(physics.isWiredCorrectly(wires, 99), true);
 assert.equal(physics.isWiredCorrectly(wires.slice(0, 5), 99), false);
 

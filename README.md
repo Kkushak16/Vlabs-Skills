@@ -2,9 +2,9 @@
 
 A skill for AI coding agents that builds complete [Virtual Labs](https://www.vlab.co.in/) experiments. Type `/vlabs`, name an experiment, and the agent researches the theory, writes the procedure and quizzes, and builds a simulation in which the student does the experiment by hand.
 
-![Example simulation: a wired circuit with live meters, five recorded readings and their V–I graph](docs/example-simulation.png)
+![Example simulation: a laboratory bench with a DC supply, plug key, ammeter, voltmeter and nichrome wire, joined by cables with electrons moving along them](docs/example-simulation.png)
 
-*The [example experiment](skills/vlabs/example/exp-verification-of-ohms-law/) in this repository. The student wires the circuit, and wrong wiring gives wrong readings, a melted fuse or a tripped supply.*
+*The [example experiment](skills/vlabs/example/exp-verification-of-ohms-law/) in this repository. The student sets up the bench and wires the circuit, and wrong wiring gives wrong readings, a melted fuse or a tripped supply.*
 
 It works in **Antigravity, Codex, GitHub Copilot, Cursor, Gemini CLI, Claude Code** and any other agent that supports [Agent Skills](https://agentskills.io/).
 
@@ -113,14 +113,20 @@ The student should measure the length, release the bob and use a stopwatch.
 The apparatus photos are in D:\photos\pendulum.
 ```
 
-The agent asks once for anything that is missing.
+The agent asks once, and only for what is missing: the name, a picture, and "Describe your simulation, or say make it on your own".
+
+**Have a photo or diagram of the apparatus?** Attach it, or give its path. The agent rebuilds that picture as the simulation: the same parts in the same places, working.
+
+```
+/vlabs Make the experiment in this diagram: D:\photos\electrolyser.png
+```
 
 ### What to provide
 
 | You provide | Needed? | If you leave it out |
 |---|---|---|
 | Exact experiment name | Yes | The agent asks |
-| Images of the apparatus | Yes, or say "make it on your own" | The agent asks, then draws them |
+| Photo or diagram of the apparatus, which becomes the simulation | Yes, or say "make it on your own" | The agent asks once; say "make it on your own" and it draws them |
 | Lab or course name | Helpful | The agent chooses the level and tells you |
 | Theory, lab manual, book pages or links | Helpful | The agent researches the topic from the start |
 | How the simulation should work | Helpful | It is designed from the procedure and theory |
@@ -141,7 +147,7 @@ More examples (in Codex, write `$vlabs`):
 3. **Content.** Writes the theory in original words with numbered sections, and one or two references if a book was used.
 4. **Images.** Uses yours, and draws the rest.
 5. **Quizzes.** Every answer names the theory section that contains it.
-6. **Simulation.** HTML, CSS and JavaScript only, on a white background, working offline. The student connects, sets, measures, records and calculates.
+6. **Simulation.** HTML, CSS and JavaScript only, on a white background, working offline. A realistic, animated bench that the student sets up, connects and runs, with live meters, a graph window, and CSV and PNG export.
 7. **Verify.** Runs the checker, plays the simulation through, fixes what it finds, and repeats until both are clean.
 
 ## The checker
@@ -152,7 +158,7 @@ You can run it on any experiment, including ones made without this skill:
 node skills/vlabs/scripts/check.mjs path/to/exp-folder
 ```
 
-It reports missing or stub files, formulas that would appear as raw symbols (`H_2O`, `$V_{oc}$`), missing images, quiz errors, answers with no theory section, more than two references, unused images, broken or online links in the simulation, JavaScript syntax errors and a background that is not white.
+It reports missing or stub files, formulas that would appear as raw symbols (`H_2O`, `$V_{oc}$`), missing images, quiz errors, answers with no theory section, more than two references, unused images, broken or online links in the simulation, JavaScript syntax errors, a simulation with no motion or only flat shapes, and a background that is not white.
 
 | Option | Use |
 |---|---|
@@ -183,7 +189,7 @@ The rules are in [`content.md`](skills/vlabs/rules/content.md) and [`simulation.
 node tests/run.mjs
 ```
 
-It checks the example, plants 15 defects to confirm that the checker finds them, and tests the example's circuit model against hand calculation.
+It checks the example, plants 17 defects to confirm that the checker finds them, and tests the example's circuit model against hand calculation.
 
 ## License
 
