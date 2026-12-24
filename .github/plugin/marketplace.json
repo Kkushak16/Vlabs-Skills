@@ -1,0 +1,28 @@
+{
+  "name": "vlabs-skills",
+  "owner": {
+    "name": "Kushak Dohare"
+  },
+  "metadata": {
+    "description": "Skills for building Virtual Labs experiments",
+    "version": "1.2.0"
+  },
+  "plugins": [
+    {
+      "name": "vlabs",
+      "source": "./",
+      "description": "Build complete Virtual Labs experiments: researched theory, procedure, quizzes and a hands-on HTML/CSS/JS simulation, checked before hand-over",
+      "version": "1.2.0",
+      "author": {
+        "name": "Kushak Dohare"
+      },
+      "keywords": [
+        "virtual-labs",
+        "vlabs",
+        "simulation",
+        "education"
+      ],
+      "category": "education"
+    }
+  ]
+}

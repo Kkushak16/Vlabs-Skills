@@ -1,0 +1,36 @@
+{
+  "name": "vlabs",
+  "version": "1.2.0",
+  "description": "Build complete Virtual Labs experiments: researched theory, procedure, quizzes and a hands-on HTML/CSS/JS simulation, checked before hand-over",
+  "author": {
+    "name": "Kushak Dohare"
+  },
+  "homepage": "https://github.com/Kkushak16/Vlabs-Skills",
+  "repository": "https://github.com/Kkushak16/Vlabs-Skills",
+  "license": "MIT",
+  "keywords": [
+    "virtual-labs",
+    "vlabs",
+    "simulation",
+    "education",
+    "experiment"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Virtual Labs",
+    "shortDescription": "Build complete Virtual Labs experiments",
+    "longDescription": "Build complete Virtual Labs experiments: researched theory, procedure, quizzes and a hands-on HTML/CSS/JS simulation, checked before hand-over.",
+    "developerName": "Kushak Dohare",
+    "category": "Education",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Create a Virtual Labs experiment on the simple pendulum. Make it on your own.",
+      "Check this experiment folder and fix what fails."
+    ],
+    "websiteURL": "https://github.com/Kkushak16/Vlabs-Skills"
+  }
+}

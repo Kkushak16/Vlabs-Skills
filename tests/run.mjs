@@ -86,4 +86,13 @@ near(solve([]).voltmeter, 0);
 assert.equal(physics.isWiredCorrectly(wires, 99), true);
 assert.equal(physics.isWiredCorrectly(wires.slice(0, 5), 99), false);
 
-console.log(`PASS: example, ${defects.length} planted defects, overlap, circuit model`);
+// Every agent's plugin file names the same plugin and version.
+const manifest = (file) => JSON.parse(readFileSync(new URL(`../${file}`, import.meta.url), "utf8"));
+const { version } = manifest(".claude-plugin/plugin.json");
+for (const file of [".codex-plugin/plugin.json", ".cursor-plugin/plugin.json", ".antigravity-plugin/plugin.json", "gemini-extension.json"]) {
+  assert.deepEqual([manifest(file).name, manifest(file).version], ["vlabs", version], file);
+}
+for (const file of [".claude-plugin/marketplace.json", ".github/plugin/marketplace.json"]) assert.equal(manifest(file).plugins[0].version, version, file);
+assert.equal(manifest(".agents/plugins/marketplace.json").plugins[0].name, "vlabs");
+
+console.log(`PASS: example, ${defects.length} planted defects, overlap, circuit model, plugin files`);

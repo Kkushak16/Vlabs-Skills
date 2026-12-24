@@ -1,0 +1,20 @@
+{
+  "name": "vlabs-skills",
+  "interface": {
+    "displayName": "Vlabs Skills"
+  },
+  "plugins": [
+    {
+      "name": "vlabs",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/Kkushak16/Vlabs-Skills.git"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Education"
+    }
+  ]
+}

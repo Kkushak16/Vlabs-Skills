@@ -31,6 +31,40 @@ npx skills add Kkushak16/Vlabs-Skills -s vlabs -a antigravity codex github-copil
 
 "Use the vlabs skill to ..." works in every agent if the short command does not appear.
 
+### Install as a plugin instead
+
+This installs the skill for all your projects. Use the lines for your agent, or the command above, not both.
+
+**Antigravity**
+```bash
+agy plugin install https://github.com/Kkushak16/Vlabs-Skills
+```
+
+**Codex**
+```bash
+codex plugin marketplace add Kkushak16/Vlabs-Skills
+codex plugin add vlabs@vlabs-skills
+```
+
+**GitHub Copilot CLI**
+```bash
+copilot plugin marketplace add Kkushak16/Vlabs-Skills
+copilot plugin install vlabs@vlabs-skills
+```
+
+**Gemini CLI**
+```bash
+gemini extensions install https://github.com/Kkushak16/Vlabs-Skills
+```
+
+**Claude Code**
+```
+/plugin marketplace add Kkushak16/Vlabs-Skills
+/plugin install vlabs@vlabs-skills
+```
+
+**Cursor and Copilot in VS Code:** use the `npx` command above.
+
 To update later, run `npx skills update vlabs`.
 
 <details>
@@ -44,13 +78,6 @@ To update later, run `npx skills update vlabs`.
 - Claude Code: `.claude/skills/vlabs`
 
 **An agent without skills support:** put the `skills/vlabs` folder in your lab folder and write: "Read skills/vlabs/SKILL.md and follow it to build an experiment on ...".
-
-**Claude Code plugin,** for all your projects at once:
-
-```
-/plugin marketplace add Kkushak16/Vlabs-Skills
-/plugin install vlabs@vlabs-skills
-```
 
 </details>
 
@@ -134,9 +161,23 @@ It reports missing or stub files, formulas that would appear as raw symbols (`H_
 
 The checker cannot judge whether the physics is right or whether the simulation is good. **Have a teacher or subject expert review every experiment before it is published.**
 
+## Which file is for which agent
+
+All agents use the same skill, [`skills/vlabs`](skills/vlabs/). The other files only tell each agent where to find it.
+
+| Agent | File |
+|---|---|
+| Antigravity | `.antigravity-plugin/plugin.json` |
+| Codex | `.codex-plugin/plugin.json`, `.agents/plugins/marketplace.json` |
+| GitHub Copilot | `.github/plugin/marketplace.json` |
+| Cursor | `.cursor-plugin/plugin.json` |
+| Gemini CLI | `gemini-extension.json` |
+| Claude Code | `.claude-plugin/` |
+| Any other agent that opens this repository | `AGENTS.md` |
+
 ## Contributing
 
-The rules are in [`content.md`](skills/vlabs/rules/content.md) and [`simulation.md`](skills/vlabs/rules/simulation.md). After a change, run:
+The rules are in [`content.md`](skills/vlabs/rules/content.md) and [`simulation.md`](skills/vlabs/rules/simulation.md). For a release, raise the version in every plugin file; the test fails if they differ. After a change, run:
 
 ```bash
 node tests/run.mjs
