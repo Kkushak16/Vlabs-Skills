@@ -6,57 +6,78 @@ A skill for AI coding agents that builds complete [Virtual Labs](https://www.vla
 
 *The [example experiment](skills/vlabs/example/exp-verification-of-ohms-law/) in this repository. The student wires the circuit, and wrong wiring gives wrong readings, a melted fuse or a tripped supply.*
 
-## What you get
-
-```
-exp-<experiment-name>/
-  experiment-name.md   aim.md   theory.md   procedure.md
-  pretest.json   posttest.json   references.md   contributors.md
-  images/
-  simulation/
-    index.html   css/   js/
-```
-
-This is the content layout of the official [ph3-exp-template](https://github.com/virtual-labs/ph3-exp-template).
+It works in **Antigravity, Codex, GitHub Copilot, Cursor, Gemini CLI, Claude Code** and any other agent that supports [Agent Skills](https://agentskills.io/).
 
 ## Install
 
-### Claude Code
+**1.** Install [Node.js 18 or later](https://nodejs.org/).
 
-Run these inside Claude Code:
+**2.** Open a terminal in your lab folder and run this one command. It installs the skill for all six agents:
+
+```bash
+npx skills add Kkushak16/Vlabs-Skills -s vlabs -a antigravity codex github-copilot cursor gemini-cli claude-code -y
+```
+
+**3.** Open the same folder in your agent, start a new chat, and call the skill:
+
+| Agent | Type this |
+|---|---|
+| Antigravity | `/vlabs` and your request |
+| GitHub Copilot (VS Code, Agent mode) | `/vlabs` and your request |
+| Cursor | `/vlabs` and your request |
+| Claude Code | `/vlabs` and your request |
+| Codex | `$vlabs` and your request |
+| Gemini CLI | "Use the vlabs skill to ..." |
+
+"Use the vlabs skill to ..." works in every agent if the short command does not appear.
+
+To update later, run `npx skills update vlabs`.
+
+<details>
+<summary>Other ways to install</summary>
+
+**Another agent:** run `npx skills add Kkushak16/Vlabs-Skills` and choose it from the list.
+
+**Without the installer:** download this repository and copy the whole `skills/vlabs` folder, not only `SKILL.md`, into your lab folder:
+
+- Antigravity, Codex, Copilot, Cursor and Gemini CLI: `.agents/skills/vlabs`
+- Claude Code: `.claude/skills/vlabs`
+
+**An agent without skills support:** put the `skills/vlabs` folder in your lab folder and write: "Read skills/vlabs/SKILL.md and follow it to build an experiment on ...".
+
+**Claude Code plugin,** for all your projects at once:
 
 ```
 /plugin marketplace add Kkushak16/Vlabs-Skills
 /plugin install vlabs@vlabs-skills
 ```
 
-Start a new session, then type `/vlabs`. If another plugin uses the same name, type `/vlabs:vlabs`.
+</details>
 
-### Cursor, Codex, Gemini CLI, GitHub Copilot and other agents
+Your agent must be able to search the web and edit files. If it can also control a browser, it tests the simulation itself; if not, it tells you what to test by hand.
 
-With [Node.js](https://nodejs.org/) installed, run this in your lab folder and choose your agent from the list:
+## What you get
 
-```bash
-npx skills add Kkushak16/Vlabs-Skills
+```
+exp-<experiment-name>/
+  experiment-name.md   aim.md   theory.md   procedure.md
+  pretest.json   posttest.json
+  images/              pictures shown in the theory and procedure
+  simulation/
+    index.html   css/   js/
 ```
 
-Add `-g` to install it for all your projects.
-
-### By hand
-
-Copy the whole `skills/vlabs` folder, not only `SKILL.md`, into your agent's skills folder. For Claude Code that is `.claude/skills/vlabs` in the project, or `~/.claude/skills/vlabs` for all projects.
-
-If your agent does not support slash commands, write: "Use the vlabs skill to build an experiment on ...".
-
-### What you need
-
-- An agent that can search the web and edit files.
-- [Node.js 18 or later](https://nodejs.org/), for the checker.
-- A browser tool for the agent, such as Chrome DevTools MCP or Playwright, so that it can test the simulation. Without one, the agent tells you which tests it did not run.
+If a book was used, the reference is at the end of `theory.md`, one or two at most. There is no separate references or contributors file. The official [Virtual Labs template](https://github.com/virtual-labs/ph3-exp-template) does have `references.md` and `contributors.md`, so add them before publishing if your institute asks for them.
 
 ## Use
 
-Open your lab folder in the agent and type:
+The shortest request is enough:
+
+```
+/vlabs Simple pendulum. Make it on your own.
+```
+
+The more you give, the closer the result is to your real lab:
 
 ```
 /vlabs Create the experiment "Determination of g using a simple pendulum"
@@ -77,9 +98,8 @@ The agent asks once for anything that is missing.
 | Theory, lab manual, book pages or links | Helpful | The agent researches the topic from the start |
 | How the simulation should work | Helpful | It is designed from the procedure and theory |
 | Ranges, constants or sample readings from your real apparatus | Helpful | Typical published values are used |
-| Names for the contributors page | Helpful | It is left for you to fill in |
 
-More examples:
+More examples (in Codex, write `$vlabs`):
 
 ```
 /vlabs Complete exp-stirling-engine-part-1. Make the images on your own.
@@ -91,7 +111,7 @@ More examples:
 
 1. **Intake.** Reads your folder and asks for what is missing.
 2. **Research.** Uses your sources first, then the web. It checks every claim against two sources, including claims in your own material, and looks for the same experiment in other labs.
-3. **Content.** Writes the theory in original words with numbered sections and references.
+3. **Content.** Writes the theory in original words with numbered sections, and one or two references if a book was used.
 4. **Images.** Uses yours, and draws the rest.
 5. **Quizzes.** Every answer names the theory section that contains it.
 6. **Simulation.** HTML, CSS and JavaScript only, on a white background, working offline. The student connects, sets, measures, records and calculates.
@@ -105,7 +125,7 @@ You can run it on any experiment, including ones made without this skill:
 node skills/vlabs/scripts/check.mjs path/to/exp-folder
 ```
 
-It reports missing or stub files, formulas that would appear as raw symbols (`H_2O`, `$V_{oc}$`), missing images, quiz errors, answers with no theory section, uncited references, broken or online links in the simulation, JavaScript syntax errors and a background that is not white.
+It reports missing or stub files, formulas that would appear as raw symbols (`H_2O`, `$V_{oc}$`), missing images, quiz errors, answers with no theory section, more than two references, unused images, broken or online links in the simulation, JavaScript syntax errors and a background that is not white.
 
 | Option | Use |
 |---|---|
@@ -116,13 +136,13 @@ The checker cannot judge whether the physics is right or whether the simulation 
 
 ## Contributing
 
-The rules are in [`content.md`](skills/vlabs/references/content.md) and [`simulation.md`](skills/vlabs/references/simulation.md). After a change, run:
+The rules are in [`content.md`](skills/vlabs/rules/content.md) and [`simulation.md`](skills/vlabs/rules/simulation.md). After a change, run:
 
 ```bash
 node tests/run.mjs
 ```
 
-It checks the example, plants 13 defects to confirm that the checker finds them, and tests the example's circuit model against hand calculation.
+It checks the example, plants 15 defects to confirm that the checker finds them, and tests the example's circuit model against hand calculation.
 
 ## License
 

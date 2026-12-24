@@ -49,14 +49,13 @@ function filesUnder(dir) {
 // ---------- 1. Files ----------
 const minimumWords = {
   "experiment-name.md": 1, "aim.md": 8, "theory.md": 400,
-  "procedure.md": 80, "references.md": 10,
+  "procedure.md": 80,
 };
 for (const [file, minimum] of Object.entries(minimumWords)) {
   if (!has(file)) { error(file, "missing"); continue; }
   const words = read(file).replace(/^#.*$/gm, file === "experiment-name.md" ? "$&" : "").match(/[\p{L}\p{N}]+/gu) ?? [];
   if (words.length < minimum) error(file, `still a stub (${words.length} words, expected at least ${minimum})`);
 }
-if (!read("contributors.md").trim()) warn("contributors.md", "missing or empty; ask the user for the names");
 
 // ---------- 2. Name ----------
 const name = read("experiment-name.md").replace(/^#+\s*/, "").trim();
@@ -93,31 +92,40 @@ function checkNotation(file, text) {
     if (pattern === markup[0][0]) break; // the other markup patterns would repeat the same LaTeX
   }
 }
-for (const file of ["experiment-name.md", "aim.md", "theory.md", "procedure.md", "references.md"]) checkNotation(file, read(file));
+for (const file of ["experiment-name.md", "aim.md", "theory.md", "procedure.md"]) checkNotation(file, read(file));
 
 // ---------- 4. Images ----------
+const linked = new Set();
 for (const file of ["aim.md", "theory.md", "procedure.md"]) {
   const images = [...read(file).matchAll(/!\[([^\]]*)\]\(<?([^)>]+?)>?(?:\s+"[^"]*")?\)/g)];
   if (file === "theory.md" && !images.length) error(file, "has no image; add at least one labelled figure");
   for (const [, alt, source] of images) {
+    linked.add(resolve(root, decodeURI(source)));
     if (!alt.trim()) error(file, `image ${source} has no alt text`);
     if (/^https?:/.test(source)) error(file, `image ${source} is hotlinked; save it in images/`);
     else if (!existsExactly(join(root, decodeURI(source)))) error(file, `image ${source} not found (names are case-sensitive)`);
   }
 }
 
-// ---------- 5. Theory and references ----------
+for (const image of filesUnder(join(root, "images"))) {
+  if (!linked.has(image) && !image.endsWith(".gitkeep")) warn(`images/${basename(image)}`, "not shown in the theory, procedure or aim; link it or remove it");
+}
+
+// ---------- 5. Theory and its references ----------
 const theory = read("theory.md");
 const sections = new Set([...theory.matchAll(/^#{2,4}\s+(\d+(?:\.\d+)*)/gm)].map((m) => m[1]));
 if (theory && !sections.size) error("theory.md", "headings are not numbered (use ## 1. Title, ### 1.1 Title)");
-const references = new Set([...read("references.md").matchAll(/^\s*(\d+)\.\s+\S/gm)].map((m) => m[1]));
-if (references.size < 3) error("references.md", `${references.size} numbered references, expected at least 3`);
-for (const line of read("references.md").match(/^\s*\d+\.\s+.*$/gm) ?? []) {
-  if (!/https?:\/\/|doi|isbn/i.test(line)) warn("references.md", `no URL, DOI or ISBN: "${line.trim().slice(0, 60)}"`);
+// References are optional and live in the last section of the theory: "## N. References".
+const [body, referenceList = ""] = theory.split(/^#{2,3}\s+(?:\d+\.?\s+)?references?\s*$/im);
+const references = [...referenceList.matchAll(/^\s*(\d+)\.\s+(\S.*)$/gm)];
+if (referenceList && !references.length) error("theory.md", "the References section lists nothing; add the source or remove the section");
+if (references.length > 2) error("theory.md", `${references.length} references, at most 2 allowed; keep the ones the theory relies on most`);
+const cited = new Set([...body.matchAll(/\[(\d+(?:\s*,\s*\d+)*)\](?!\()/g)].flatMap((m) => m[1].split(/\s*,\s*/)));
+for (const [, number, source] of references) {
+  if (!cited.has(number)) error("theory.md", `reference ${number} is never cited; put [${number}] after what was taken from it`);
+  if (!/https?:\/\/|doi|isbn/i.test(source)) warn("theory.md", `reference ${number} has no link, DOI or ISBN`);
 }
-const cited = new Set([...theory.matchAll(/\[(\d+(?:\s*,\s*\d+)*)\](?!\()/g)].flatMap((m) => m[1].split(/\s*,\s*/)));
-if (theory && !cited.size) error("theory.md", "cites no source; mark claims with [1], [2] from references.md");
-for (const number of cited) if (!references.has(number)) error("theory.md", `cites [${number}], which references.md does not list`);
+for (const number of cited) if (!references.some((m) => m[1] === number)) error("theory.md", `cites [${number}], which its References section does not list`);
 
 // ---------- 6. Quizzes ----------
 const seen = new Map();
@@ -188,7 +196,7 @@ const words = (text) => text.toLowerCase().replace(/<[^>]+>/g, "").match(/[\p{L}
 const phrases = (text) => { const w = words(text); return w.slice(7).map((_, i) => w.slice(i, i + 8).join(" ")); };
 for (const file of against) {
   const other = new Set(phrases(readFileSync(file, "utf8")));
-  const own = phrases(theory);
+  const own = phrases(body);
   const shared = own.filter((phrase) => other.has(phrase));
   const percent = own.length ? (100 * shared.length) / own.length : 0;
   const message = `${percent.toFixed(1)}% of 8-word phrases also occur in ${basename(file)}`;

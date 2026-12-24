@@ -1,4 +1,0 @@
-1. S. J. Ling, J. Sanny and W. Moebs, *University Physics Volume 2*, OpenStax, 2016, Section 9.4, Ohm's Law. https://openstax.org/books/university-physics-volume-2/pages/9-4-ohms-law
-2. S. J. Ling, J. Sanny and W. Moebs, *University Physics Volume 2*, OpenStax, 2016, Section 9.3, Resistivity and Resistance. https://openstax.org/books/university-physics-volume-2/pages/9-3-resistivity-and-resistance
-3. S. J. Ling, J. Sanny and W. Moebs, *University Physics Volume 2*, OpenStax, 2016, Section 9.5, Electrical Energy and Power. https://openstax.org/books/university-physics-volume-2/pages/9-5-electrical-energy-and-power
-4. S. J. Ling, J. Sanny and W. Moebs, *University Physics Volume 2*, OpenStax, 2016, Section 10.4, Electrical Measuring Instruments. https://openstax.org/books/university-physics-volume-2/pages/10-4-electrical-measuring-instruments

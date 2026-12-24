@@ -30,9 +30,9 @@ For a uniform conductor,
 
 **R = ρL / A**
 
-where ρ is the resistivity of the material in Ω·m, L is the length in m, and A is the cross-sectional area in m<sup>2</sup> [2]. A longer conductor has a larger resistance and a thicker one has a smaller resistance.
+where ρ is the resistivity of the material in Ω·m, L is the length in m, and A is the cross-sectional area in m<sup>2</sup> [1]. A longer conductor has a larger resistance and a thicker one has a smaller resistance.
 
-Resistivity also changes with temperature. In metals it rises as the temperature rises [2]. The resistor turns electrical energy into heat at the rate P = I<sup>2</sup>R [3], so a large current can warm it and change the value being measured.
+Resistivity also changes with temperature. In metals it rises as the temperature rises [1]. The resistor turns electrical energy into heat at the rate P = I<sup>2</sup>R [1], so a large current can warm it and change the value being measured.
 
 ## 3. Apparatus
 
@@ -42,8 +42,8 @@ Resistivity also changes with temperature. In metals it rises as the temperature
 
 - **DC supply, 0 to 10 V:** sets the voltage. It switches off if the current exceeds 1 A.
 - **Plug key:** opens and closes the loop.
-- **Ammeter, 0 to 500 mA:** goes in series with the resistor, so that the same current passes through both. Its own resistance is very small [4]. A 500 mA fuse protects it.
-- **Voltmeter, 0 to 20 V:** goes in parallel with the resistor, so that both have the same potential difference. Its own resistance is very large, so it takes almost no current [4].
+- **Ammeter, 0 to 500 mA:** goes in series with the resistor, so that the same current passes through both. Its own resistance is very small [1]. A 500 mA fuse protects it.
+- **Voltmeter, 0 to 20 V:** goes in parallel with the resistor, so that both have the same potential difference. Its own resistance is very large, so it takes almost no current [1].
 
 An ammeter connected directly across the supply forms a short circuit because its resistance is so small. The fuse then melts. If a meter's leads are exchanged, its reading becomes negative.
 
@@ -76,3 +76,7 @@ The slope of many readings is better than a single ratio V / I, because the scat
 - **Scatter:** the last digits of both meters vary a little. Take at least five readings spread over the whole range.
 
 The simulation treats the resistor as ideal: it does not warm up. The supply and the ammeter each have an internal resistance of 0.5 Ω, and the voltmeter has 10 MΩ.
+
+## 7. Reference
+
+1. S. J. Ling, J. Sanny and W. Moebs, *University Physics Volume 2*, OpenStax, 2016, Sections 9.3 to 9.5 and 10.4. https://openstax.org/details/books/university-physics-volume-2

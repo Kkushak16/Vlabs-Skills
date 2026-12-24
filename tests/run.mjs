@@ -25,7 +25,9 @@ const defects = [
   ["theory.md", (t) => t + "\nWater is H2O.\n", /formula without subscripts/],
   ["theory.md", (t) => t + "\nThe area is x^2.\n", /caret/],
   ["theory.md", (t) => t.replace("images/vi-graph.svg", "images/VI-graph.svg"), /VI-graph\.svg not found/],
-  ["theory.md", (t) => t + "\nA claim [9].\n", /cites \[9\]/],
+  ["theory.md", (t) => t.replace("## 2. Principle", "A claim [9].\n\n## 2. Principle"), /cites \[9\]/],
+  ["theory.md", (t) => t + "2. A second book. ISBN 1\n3. A third book. ISBN 2\n", /3 references, at most 2/],
+  ["theory.md", (t) => t.replaceAll("[1]", ""), /reference 1 is never cited/],
   ["experiment-name.md", () => "## Another Name\n", /<title>/],
   ["pretest.json", (t) => t.replace("(Theory, Section 2.1)", "(Theory, Section 8)"), /Section 8, which does not exist/],
   ["pretest.json", (t) => t.replace(" (Theory, Section 2.1)", ""), /must end with/],
@@ -50,6 +52,18 @@ for (const [file, change, expected] of defects) {
   } finally {
     rmSync(folder, { recursive: true, force: true });
   }
+}
+
+// A theory that used no book needs no references.
+const folder = mkdtempSync(join(tmpdir(), "vlabs-"));
+try {
+  const copy = join(folder, name);
+  cpSync(example, copy, { recursive: true });
+  const file = join(copy, "theory.md");
+  writeFileSync(file, readFileSync(file, "utf8").split("## 7.")[0].replaceAll(" [1]", ""));
+  assert.equal(check(copy).code, 0, check(copy).output);
+} finally {
+  rmSync(folder, { recursive: true, force: true });
 }
 
 // Overlap: a copied theory fails, an unrelated text passes.

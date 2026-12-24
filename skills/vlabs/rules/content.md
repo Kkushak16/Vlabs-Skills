@@ -18,19 +18,23 @@ Number every heading (`## 1. Title`, `### 2.1 Title`); quiz answers refer to the
 4. What the student should expect to see, with a figure of the expected graph or behaviour.
 5. How the result is calculated, with a short worked example whose numbers you have recomputed.
 6. Assumptions, limits and sources of error.
+7. The reference, if a book or other source was used.
 
 Aim for 700 to 1500 words. Explain a term the first time it appears. Leave out anything the experiment, the quizzes and the simulation never use.
 
 **When the user supplies theory:** keep its meaning and order, correct what is wrong, fill the gaps from research, and report the corrections.
 
-**Sources.** Put `[1]` after a claim taken from a source, and list the source in `references.md`:
+**References.** They go in the last section of `theory.md`, never in a separate file, and there are **one or two at most**. Add them when the theory draws on a book or another published source. Put `[1]` in the text after what was taken from it.
 
 ```
-1. S. J. Ling, J. Sanny, W. Moebs, *University Physics Volume 2*, OpenStax, 2016, Section 9.4. https://openstax.org/...
+## 7. References
+
+1. S. J. Ling, J. Sanny and W. Moebs, *University Physics Volume 2*, OpenStax, 2016, Section 9.4. https://openstax.org/...
 ```
 
-- Books: author, title, edition, publisher, year, chapter or pages, and an ISBN or a link.
-- At least three references, numbered, each one opened and read by you. Add the user's book or link if it was used.
+- Give author, title, publisher, year, chapter or section, and a link or ISBN.
+- A book the user supplied comes first. If more sources were read, list the one or two the theory relies on most, and name the others in the hand-over message.
+- List only what you have opened and read.
 - If sources disagree, say so in the theory and give the range.
 
 **Own words.** The theory must not resemble the same experiment in another lab. Take notes as facts, close the source, and write from the notes. Use a different structure, a different worked example and your own figures. The checker fails the theory if more than 3% of its eight-word phrases occur in the other text, but passing that number is not enough: a paragraph-by-paragraph paraphrase is still a copy.
@@ -61,6 +65,7 @@ Numbered steps, one action each, starting with a verb. Give the settings and ran
 
 ## Images
 
+- `images/` holds the pictures shown in the theory and procedure, and nothing else. Every file in it is linked from the text.
 - Prefer the user's images. Otherwise draw SVG on a white background with labels of at least 14 px at display size.
 - `![What the figure shows](images/circuit-diagram.svg)`, then `*Figure 1. Caption.*` on the next paragraph, and mention the figure in the text.
 - Say "schematic" in the caption when a curve is not measured data.
