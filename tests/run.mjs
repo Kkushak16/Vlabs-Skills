@@ -1,0 +1,75 @@
+// Run with: node tests/run.mjs
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+import vm from "node:vm";
+
+const skill = fileURLToPath(new URL("../skills/vlabs/", import.meta.url));
+const name = "exp-verification-of-ohms-law";
+const example = join(skill, "example", name);
+const check = (...args) => {
+  const run = spawnSync(process.execPath, [join(skill, "scripts/check.mjs"), ...args], { encoding: "utf8" });
+  return { code: run.status, output: run.stdout + run.stderr };
+};
+
+// The example is the standard the skill points to, so it must pass.
+const clean = check(example);
+assert.equal(clean.code, 0, clean.output);
+
+// Each defect, planted alone, must be caught.
+const defects = [
+  ["theory.md", (t) => t + "\nThe value is $V_{oc}$.\n", /LaTeX/],
+  ["theory.md", (t) => t + "\nWater is H2O.\n", /formula without subscripts/],
+  ["theory.md", (t) => t + "\nThe area is x^2.\n", /caret/],
+  ["theory.md", (t) => t.replace("images/vi-graph.svg", "images/VI-graph.svg"), /VI-graph\.svg not found/],
+  ["theory.md", (t) => t + "\nA claim [9].\n", /cites \[9\]/],
+  ["experiment-name.md", () => "## Another Name\n", /<title>/],
+  ["pretest.json", (t) => t.replace("(Theory, Section 2.1)", "(Theory, Section 8)"), /Section 8, which does not exist/],
+  ["pretest.json", (t) => t.replace(" (Theory, Section 2.1)", ""), /must end with/],
+  ["posttest.json", (t) => t.replace('"correctAnswer": "c"', '"correctAnswer": "e"'), /not one of its answers/],
+  ["simulation/css/main.css", (t) => t.replace("background: #ffffff", "background: #111"), /must be white/],
+  ["simulation/index.html", (t) => t.replace("css/main.css", "main.css"), /main\.css not found/],
+  ["simulation/index.html", (t) => t.replace("js/main.js", "https://cdn.example.com/x.js"), /from the network/],
+  ["simulation/js/main.js", (t) => t + "\nconst = 1;\n", /syntax error/],
+];
+for (const [file, change, expected] of defects) {
+  const folder = mkdtempSync(join(tmpdir(), "vlabs-"));
+  try {
+    const copy = join(folder, name);
+    cpSync(example, copy, { recursive: true });
+    const before = readFileSync(join(copy, file), "utf8");
+    const after = change(before);
+    assert.notEqual(after, before, `the defect for ${expected} was not planted`);
+    writeFileSync(join(copy, file), after);
+    const result = check(copy);
+    assert.equal(result.code, 1, `not caught: ${expected}`);
+    assert.match(result.output, expected);
+  } finally {
+    rmSync(folder, { recursive: true, force: true });
+  }
+}
+
+// Overlap: a copied theory fails, an unrelated text passes.
+assert.match(check(example, "--against", join(example, "theory.md")).output, /ERROR .*limit 3%/);
+assert.equal(check(example, "--against", join(example, "procedure.md")).code, 0);
+
+// The example's circuit model against hand calculation.
+const physics = vm.createContext({});
+vm.runInContext(readFileSync(join(example, "simulation/js/physics.js"), "utf8"), physics);
+const near = (value, expected) => assert.ok(Math.abs(value - expected) <= 1e-3 * Math.max(1, Math.abs(expected)), `${value} is not ${expected}`);
+const wires = [["S+", "K1"], ["K2", "A+"], ["A-", "R1"], ["R2", "S-"], ["V+", "R1"], ["V-", "R2"]];
+const setting = { volts: 10, keyClosed: true, fuseGood: true, resistance: 99 };
+const solve = (w, s = {}) => physics.solveCircuit(w, { ...setting, ...s });
+near(solve(wires).ammeter, 0.1); // 10 V / (99 + 0.5 + 0.5) Ω
+near(solve(wires).voltmeter, 9.9);
+near(solve(wires, { keyClosed: false }).ammeter, 0);
+near(solve([["S+", "A+"], ["A-", "S-"]]).ammeter, 10); // ammeter across the supply
+near(solve([["S+", "V-"], ["S-", "V+"]]).voltmeter, -10); // reversed voltmeter
+near(solve([]).voltmeter, 0);
+assert.equal(physics.isWiredCorrectly(wires, 99), true);
+assert.equal(physics.isWiredCorrectly(wires.slice(0, 5), 99), false);
+
+console.log(`PASS: example, ${defects.length} planted defects, overlap, circuit model`);

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Verification of Ohm's Law</title>
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <main>
+    <section class="bench" aria-labelledby="bench-title">
+      <header>
+        <h1 id="bench-title">Apparatus</h1>
+        <button type="button" id="reset">Reset experiment</button>
+      </header>
+      <p class="task"><strong id="task-count"></strong> <span id="task" aria-live="polite"></span></p>
+      <p class="scroll-hint">Swipe the apparatus sideways to reach the meters and the resistor.</p>
+      <div class="bench-scroll">
+        <svg id="circuit" viewBox="0 0 760 400" role="group" aria-label="Circuit bench. Select two terminals to join them with a wire.">
+          <g class="body">
+            <rect x="24" y="190" width="150" height="150" rx="8"/>
+            <rect class="screen" x="44" y="208" width="110" height="38" rx="4"/>
+            <text class="digits" x="99" y="234" id="supply-display">0.0 V</text>
+            <circle class="knob" cx="99" cy="284" r="24"/>
+            <path id="knob-mark" d="M99 284V264"/>
+            <text x="99" y="364">DC supply</text>
+          </g>
+          <g id="key" class="key" role="button" tabindex="0" aria-pressed="false" aria-label="Plug key">
+            <rect x="222" y="40" width="156" height="70" rx="8"/>
+            <path id="key-arm" d="M250 80H350"/>
+            <text x="300" y="30" id="key-label">Key (open)</text>
+          </g>
+          <g class="body">
+            <rect x="420" y="40" width="140" height="80" rx="8"/>
+            <rect class="screen" x="434" y="50" width="112" height="36" rx="4"/>
+            <text class="digits" x="490" y="75" id="ammeter-display">0.0 mA</text>
+            <text x="490" y="30">Ammeter</text>
+          </g>
+          <g class="body">
+            <rect x="600" y="40" width="140" height="80" rx="8"/>
+            <rect class="screen" x="614" y="50" width="112" height="36" rx="4"/>
+            <text class="digits" x="670" y="75" id="voltmeter-display">0.00 V</text>
+            <text x="670" y="30">Voltmeter</text>
+          </g>
+          <g class="body">
+            <path class="lead" d="M470 300H710"/>
+            <rect x="520" y="282" width="140" height="36" rx="10"/>
+            <text x="590" y="306">Resistor R</text>
+          </g>
+          <g id="wires"></g>
+          <path id="ghost-wire" class="ghost" hidden></path>
+          <g id="terminals"></g>
+        </svg>
+      </div>
+      <div class="controls">
+        <label for="voltage">Supply voltage <output id="voltage-value" for="voltage">0.0 V</output></label>
+        <input id="voltage" type="range" min="0" max="10" step="0.1" value="0">
+        <button type="button" id="replace-fuse" hidden>Replace fuse</button>
+        <button type="button" id="reset-supply" hidden>Reset supply</button>
+        <button type="button" id="remove-wires">Remove all wires</button>
+      </div>
+      <p id="message" class="message" role="status"></p>
+    </section>
+
+    <section class="results" aria-labelledby="table-title">
+      <header>
+        <h2 id="table-title">Observations</h2>
+        <button type="button" id="record" class="primary">Record reading</button>
+      </header>
+      <div class="table-box">
+        <table>
+          <thead><tr><th scope="col">No.</th><th scope="col">V (V)</th><th scope="col">I (mA)</th><th scope="col"><span class="hidden-label">Delete</span></th></tr></thead>
+          <tbody id="readings"></tbody>
+        </table>
+        <p id="no-readings" class="empty">Your readings appear here and on the graph.</p>
+      </div>
+      <h2>V–I graph</h2>
+      <svg id="graph" viewBox="0 0 440 270" role="img" aria-label="Graph of the recorded voltages against the recorded currents"></svg>
+      <form id="answer-form">
+        <label for="answer">Resistance from the slope (Ω)</label>
+        <input id="answer" type="number" min="0" step="any" required>
+        <button type="submit">Check result</button>
+        <p id="answer-message" role="status"></p>
+      </form>
+    </section>
+  </main>
+  <script src="js/physics.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

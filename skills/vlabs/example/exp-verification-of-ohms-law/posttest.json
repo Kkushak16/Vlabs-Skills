@@ -1,0 +1,175 @@
+{
+  "version": 2.0,
+  "questions": [
+    {
+      "question": "A straight V–I line passes through (30.0 mA, 1.50 V) and (130 mA, 6.50 V). What is the resistance?",
+      "answers": {
+        "a": "0.050 Ω",
+        "b": "5.0 Ω",
+        "c": "50 Ω",
+        "d": "65 Ω"
+      },
+      "explanations": {
+        "a": "Incorrect. The current was left in mA.",
+        "b": "Incorrect. Check the conversion of 100 mA to 0.100 A.",
+        "c": "Correct. 5.00 V / 0.100 A = 50 Ω. (Theory, Section 5)",
+        "d": "Incorrect. Use differences of both quantities."
+      },
+      "correctAnswer": "c",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "The ammeter shows −42.0 mA. What is the most likely reason?",
+      "answers": {
+        "a": "The resistor is not ohmic",
+        "b": "Its leads are exchanged",
+        "c": "The fuse has melted",
+        "d": "The supply voltage is too high"
+      },
+      "explanations": {
+        "a": "Incorrect. A non-ohmic component changes the ratio, not the sign.",
+        "b": "Correct. Exchanged leads make the reading negative. (Theory, Section 3)",
+        "c": "Incorrect. No current would then flow.",
+        "d": "Incorrect. The size of the voltage does not reverse the sign."
+      },
+      "correctAnswer": "b",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "Resistors X and Y are plotted on the same V–I axes. The line for X is steeper. What follows?",
+      "answers": {
+        "a": "X has the larger resistance",
+        "b": "Y has the larger resistance",
+        "c": "X is not ohmic",
+        "d": "Both have the same resistance"
+      },
+      "explanations": {
+        "a": "Correct. V is vertical, so the slope is R. (Theory, Section 4)",
+        "b": "Incorrect. That would be true with I on the vertical axis.",
+        "c": "Incorrect. A straight line through the origin is ohmic.",
+        "d": "Incorrect. Equal resistances give the same line."
+      },
+      "correctAnswer": "a",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "The points of a component lie on a clear curve. What do you conclude?",
+      "answers": {
+        "a": "The ammeter must be broken",
+        "b": "Ohm's law holds, with a large resistance",
+        "c": "The resistance is zero",
+        "d": "The component is not ohmic in this range"
+      },
+      "explanations": {
+        "a": "Incorrect. A curve has a physical meaning and does not prove a fault.",
+        "b": "Incorrect. Ohm's law requires a straight line.",
+        "c": "Incorrect. A curve does not mean zero resistance.",
+        "d": "Correct. V is not proportional to I there. (Theory, Section 4)"
+      },
+      "correctAnswer": "d",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "The voltmeter has a constant zero error of +0.05 V. How does it affect the resistance found from the slope?",
+      "answers": {
+        "a": "It doubles it",
+        "b": "It makes it negative",
+        "c": "It does not change it",
+        "d": "It adds 0.05 Ω"
+      },
+      "explanations": {
+        "a": "Incorrect. A constant shift does not multiply the slope.",
+        "b": "Incorrect. The slope keeps its sign.",
+        "c": "Correct. The shift cancels in V₂ − V₁. (Theory, Section 5)",
+        "d": "Incorrect. A shift in volts is not added to ohms."
+      },
+      "correctAnswer": "c",
+      "difficulty": "advanced"
+    },
+    {
+      "question": "A student connects the ammeter directly across the supply and turns the voltage up. What happens?",
+      "answers": {
+        "a": "The ammeter reads zero",
+        "b": "The fuse melts",
+        "c": "The resistor overheats",
+        "d": "The voltmeter reads a negative value"
+      },
+      "explanations": {
+        "a": "Incorrect. A large current flows at first.",
+        "b": "Correct. The ammeter's small resistance makes a short circuit. (Theory, Section 3)",
+        "c": "Incorrect. The current bypasses the resistor.",
+        "d": "Incorrect. The polarity of the voltmeter has not changed."
+      },
+      "correctAnswer": "b",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "In Figure 1, why is the measured current slightly larger than the resistor's current?",
+      "answers": {
+        "a": "The ammeter also carries the voltmeter's current",
+        "b": "The ammeter's resistance is very large",
+        "c": "The key adds current",
+        "d": "The supply is not at 0 V"
+      },
+      "explanations": {
+        "a": "Correct. The voltmeter is connected after the ammeter and takes a very small current. (Theory, Section 6)",
+        "b": "Incorrect. An ammeter's resistance is very small.",
+        "c": "Incorrect. A key does not add current.",
+        "d": "Incorrect. The setting of the supply does not cause this difference."
+      },
+      "correctAnswer": "a",
+      "difficulty": "advanced"
+    },
+    {
+      "question": "The current through a resistor of constant resistance is doubled. What happens to the rate of heating?",
+      "answers": {
+        "a": "It stays the same",
+        "b": "It doubles",
+        "c": "It is halved",
+        "d": "It becomes four times as large"
+      },
+      "explanations": {
+        "a": "Incorrect. P depends on I.",
+        "b": "Incorrect. P depends on the square of I.",
+        "c": "Incorrect. A larger current gives more heat.",
+        "d": "Correct. P = I²R, and 2² = 4. (Theory, Section 2.3)"
+      },
+      "correctAnswer": "d",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "Which set of readings gives the most reliable slope?",
+      "answers": {
+        "a": "Five readings near 1 V",
+        "b": "One reading at 10 V",
+        "c": "Five readings spread from 1 V to 10 V",
+        "d": "Two readings at the same voltage"
+      },
+      "explanations": {
+        "a": "Incorrect. Scatter has a large effect over a short range.",
+        "b": "Incorrect. One point does not test a straight line.",
+        "c": "Correct. Scatter matters least over the whole range. (Theory, Section 6)",
+        "d": "Incorrect. The difference in current would be almost zero."
+      },
+      "correctAnswer": "c",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "What is the expected current through an 82 Ω resistor at 4.1 V?",
+      "answers": {
+        "a": "336 mA",
+        "b": "50 mA",
+        "c": "20 mA",
+        "d": "5.0 mA"
+      },
+      "explanations": {
+        "a": "Incorrect. The values were multiplied: 82 × 4.1 = 336.",
+        "b": "Correct. I = V / R = 4.1 / 82 = 0.050 A. (Theory, Section 2.1)",
+        "c": "Incorrect. The values were divided the wrong way round.",
+        "d": "Incorrect. Check the conversion from 0.050 A."
+      },
+      "correctAnswer": "b",
+      "difficulty": "intermediate"
+    }
+  ]
+}

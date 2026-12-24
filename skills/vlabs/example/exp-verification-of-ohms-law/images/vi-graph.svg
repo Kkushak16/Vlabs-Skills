@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" font-family="Arial, sans-serif" font-size="17" fill="#1f2933">
+  <rect width="640" height="400" fill="#fff"/>
+  <path d="M80 340V30M80 340H600" fill="none" stroke="#1f2933" stroke-width="2.5"/>
+  <path d="M80 340L500 60" fill="none" stroke="#1769aa" stroke-width="3.5"/>
+  <path d="M80 340C110 240 210 205 540 190" fill="none" stroke="#6b7280" stroke-width="3" stroke-dasharray="9 6"/>
+  <path d="M230 240H410V120" fill="none" stroke="#1769aa" stroke-width="1.8"/>
+  <text x="318" y="262" text-anchor="middle">I₂ − I₁</text><text x="420" y="172">V₂ − V₁</text>
+  <text x="510" y="58" fill="#125687">Ohmic</text><text x="510" y="222" fill="#4b5563">Not ohmic</text>
+  <text x="340" y="380" text-anchor="middle">Current I (A)</text>
+  <text x="0" y="0" text-anchor="middle" transform="translate(48 185) rotate(-90)">Voltage V (V)</text>
+  <text x="62" y="360">0</text>
+</svg>

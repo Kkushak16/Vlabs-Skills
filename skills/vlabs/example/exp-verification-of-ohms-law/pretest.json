@@ -1,0 +1,175 @@
+{
+  "version": 2.0,
+  "questions": [
+    {
+      "question": "Which statement defines the resistance of a component?",
+      "answers": {
+        "a": "Current divided by potential difference",
+        "b": "Potential difference multiplied by current",
+        "c": "Potential difference divided by current",
+        "d": "Charge divided by time"
+      },
+      "explanations": {
+        "a": "Incorrect. That is the inverse of resistance.",
+        "b": "Incorrect. That product is electrical power.",
+        "c": "Correct. R = V / I. (Theory, Section 2.1)",
+        "d": "Incorrect. That is the current."
+      },
+      "correctAnswer": "c",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "What does Ohm's law add to the definition R = V / I?",
+      "answers": {
+        "a": "R stays the same when V changes",
+        "b": "R is zero when V is zero",
+        "c": "R increases when I increases",
+        "d": "R can be measured only with DC"
+      },
+      "explanations": {
+        "a": "Correct. The definition holds at one instant; the law says that R is constant. (Theory, Section 2.2)",
+        "b": "Incorrect. An ohmic resistor keeps its resistance at every voltage.",
+        "c": "Incorrect. For an ohmic component R does not depend on I.",
+        "d": "Incorrect. The law makes no such statement."
+      },
+      "correctAnswer": "a",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "Which component is given in the theory as an example that does not obey Ohm's law?",
+      "answers": {
+        "a": "A uniform metal wire at constant temperature",
+        "b": "A diode",
+        "c": "A plug key",
+        "d": "The unmarked resistor"
+      },
+      "explanations": {
+        "a": "Incorrect. A metal at constant temperature is ohmic.",
+        "b": "Correct. It conducts well in one direction only, so V / I changes. (Theory, Section 2.2)",
+        "c": "Incorrect. A key only opens and closes the loop.",
+        "d": "Incorrect. The resistor is the component tested for Ohm's law."
+      },
+      "correctAnswer": "b",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "How is the ammeter connected in this experiment?",
+      "answers": {
+        "a": "Across the supply",
+        "b": "Across the resistor",
+        "c": "Across the voltmeter",
+        "d": "In the loop, in series with the resistor"
+      },
+      "explanations": {
+        "a": "Incorrect. That is a short circuit and melts the fuse.",
+        "b": "Incorrect. Its small resistance would bypass the resistor.",
+        "c": "Incorrect. It would not carry the resistor's current alone.",
+        "d": "Correct. The same current then passes through both. (Theory, Section 3)"
+      },
+      "correctAnswer": "d",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "Why must a voltmeter have a very large resistance?",
+      "answers": {
+        "a": "So that it takes almost no current",
+        "b": "So that it can carry the whole current",
+        "c": "So that its fuse does not melt",
+        "d": "So that it warms the resistor"
+      },
+      "explanations": {
+        "a": "Correct. It then hardly changes the circuit it measures. (Theory, Section 3)",
+        "b": "Incorrect. The ammeter carries the loop current.",
+        "c": "Incorrect. The fuse belongs to the ammeter.",
+        "d": "Incorrect. A voltmeter does not warm the resistor."
+      },
+      "correctAnswer": "a",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "A uniform wire is replaced by one of the same material and thickness but twice the length. What happens to its resistance?",
+      "answers": {
+        "a": "It is halved",
+        "b": "It stays the same",
+        "c": "It doubles",
+        "d": "It becomes four times as large"
+      },
+      "explanations": {
+        "a": "Incorrect. That would need twice the area.",
+        "b": "Incorrect. R depends on the length.",
+        "c": "Correct. R = ρL / A is proportional to L. (Theory, Section 2.3)",
+        "d": "Incorrect. R is proportional to L, not to its square."
+      },
+      "correctAnswer": "c",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "What happens to the resistivity of a metal when it becomes hotter?",
+      "answers": {
+        "a": "It falls",
+        "b": "It rises",
+        "c": "It becomes zero",
+        "d": "It does not change"
+      },
+      "explanations": {
+        "a": "Incorrect. Metals behave the other way.",
+        "b": "Correct. This is why the key is not left closed for long. (Theory, Section 2.3)",
+        "c": "Incorrect. Heating does not remove resistance.",
+        "d": "Incorrect. Resistivity depends on temperature."
+      },
+      "correctAnswer": "b",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "Which axes are used for the graph in this experiment?",
+      "answers": {
+        "a": "V vertical, time horizontal",
+        "b": "I vertical, R horizontal",
+        "c": "R vertical, V horizontal",
+        "d": "V vertical, I horizontal"
+      },
+      "explanations": {
+        "a": "Incorrect. Time is not measured.",
+        "b": "Incorrect. R is found from the slope and is not plotted.",
+        "c": "Incorrect. R is found from the slope and is not plotted.",
+        "d": "Correct. The slope is then the resistance. (Theory, Section 4)"
+      },
+      "correctAnswer": "d",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "What is a current of 45 mA in amperes?",
+      "answers": {
+        "a": "0.45 A",
+        "b": "0.045 A",
+        "c": "4.5 A",
+        "d": "45 000 A"
+      },
+      "explanations": {
+        "a": "Incorrect. That is 450 mA.",
+        "b": "Correct. 45 / 1000 = 0.045. (Theory, Section 5)",
+        "c": "Incorrect. That is 4500 mA.",
+        "d": "Incorrect. The value was multiplied instead of divided."
+      },
+      "correctAnswer": "b",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "Why does the supply switch itself off above 1 A in this set-up?",
+      "answers": {
+        "a": "Its current limit has been exceeded",
+        "b": "The voltmeter takes too much current",
+        "c": "The key has been opened",
+        "d": "The resistor has become ohmic"
+      },
+      "explanations": {
+        "a": "Correct. The supply switches off if the current exceeds 1 A. (Theory, Section 3)",
+        "b": "Incorrect. The voltmeter takes almost no current.",
+        "c": "Incorrect. Opening the key stops the current.",
+        "d": "Incorrect. Being ohmic does not cause a large current."
+      },
+      "correctAnswer": "a",
+      "difficulty": "advanced"
+    }
+  ]
+}

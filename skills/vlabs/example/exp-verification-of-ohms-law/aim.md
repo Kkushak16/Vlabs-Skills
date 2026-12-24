@@ -1,0 +1,1 @@
+To connect a resistor, an ammeter and a voltmeter to a variable DC supply, to test whether the potential difference across the resistor is proportional to the current through it, and to find its resistance from the slope of the V–I graph.

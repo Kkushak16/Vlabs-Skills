@@ -1,0 +1,82 @@
+:root {
+  --ink: #1f2933;
+  --quiet: #52606d;
+  --line: #cbd2d9;
+  --accent: #1769aa;
+  --plus: #c62828;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: #ffffff; color: var(--ink); font: 15px/1.45 "Segoe UI", Roboto, Arial, sans-serif; }
+main { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(320px, 1fr); gap: 16px; max-width: 1320px; margin: 0 auto; padding: 12px 16px; }
+section { min-width: 0; }
+.results { border-left: 1px solid var(--line); padding-left: 16px; }
+header { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+h1, h2 { margin: 6px 0; font-size: 18px; }
+button { min-height: 36px; padding: 6px 12px; border: 1px solid #7b8794; border-radius: 6px; background: #fff; color: var(--ink); font: inherit; cursor: pointer; }
+button:hover { border-color: var(--accent); color: var(--accent); }
+button.primary { border-color: var(--accent); background: var(--accent); color: #fff; }
+button.primary:hover { background: #125687; color: #fff; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.task { min-height: 44px; margin: 4px 0; }
+.bench-scroll { overflow-x: auto; }
+.scroll-hint { display: none; margin: 4px 0; color: var(--quiet); }
+
+svg text { fill: var(--ink); font-size: 15px; user-select: none; }
+#circuit { display: block; width: 100%; max-height: 470px; }
+#circuit .body > text, #circuit .key text, .terminal text { text-anchor: middle; }
+.body rect, .key rect, .knob { fill: #f5f7fa; stroke: #7b8794; stroke-width: 1.5; }
+.body .screen { fill: #fff; stroke: var(--line); }
+#circuit .digits { font: 600 19px Consolas, "Courier New", monospace; }
+#knob-mark, .lead { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; }
+.key { cursor: pointer; }
+.key:hover rect { stroke: var(--accent); }
+#key-arm { stroke: var(--ink); stroke-width: 7; stroke-linecap: round; transition: transform .15s; }
+.terminal { cursor: crosshair; touch-action: none; }
+.pin { fill: #fff; stroke: var(--ink); stroke-width: 3; }
+.pin.plus { stroke: var(--plus); }
+.terminal:hover .pin, .terminal.selected .pin { fill: var(--accent); }
+.touch-area { fill: transparent; stroke: none; }
+.terminal:focus-visible, .wire:focus-visible { outline: none; }
+.terminal:focus-visible .touch-area { stroke: var(--accent); stroke-width: 3; }
+.wire { cursor: pointer; }
+.wire path, .ghost { fill: none; stroke-linecap: round; }
+.wire .touch-area { stroke: transparent; stroke-width: 16; pointer-events: stroke; }
+.strand, .ghost { stroke: var(--ink); stroke-width: 4; }
+.strand.plus { stroke: var(--plus); }
+.wire:hover .strand, .wire:focus-visible .strand { stroke-width: 7; }
+.ghost { stroke-dasharray: 7 6; pointer-events: none; }
+
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.controls input { flex: 1 1 180px; accent-color: var(--accent); min-height: 32px; }
+output { display: inline-block; min-width: 52px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.message { min-height: 44px; margin: 8px 0 0; color: var(--quiet); }
+.message.warning { color: #a61b1b; font-weight: 600; }
+
+.table-box { height: 210px; overflow-y: auto; border: 1px solid var(--line); }
+table { width: 100%; border-collapse: collapse; text-align: right; font-variant-numeric: tabular-nums; }
+th, td { padding: 3px 12px; border-bottom: 1px solid var(--line); }
+thead th { position: sticky; top: 0; background: #f5f7fa; }
+td button { min-height: 26px; padding: 1px 8px; }
+.empty { padding: 0 12px; color: var(--quiet); }
+.hidden-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+#graph { display: block; width: 100%; }
+#graph text { font-size: 13px; }
+.grid { stroke: #e4e7eb; }
+.axis { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+.fit { stroke: var(--quiet); stroke-width: 2; }
+.point { fill: var(--accent); }
+form { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+form input { width: 96px; min-height: 36px; padding: 4px 8px; border: 1px solid #7b8794; border-radius: 6px; font: inherit; }
+form p { flex-basis: 100%; min-height: 44px; margin: 0; }
+
+@media (max-width: 860px) {
+  main { grid-template-columns: minmax(0, 1fr); }
+  .results { border-left: 0; border-top: 1px solid var(--line); padding: 8px 0 0; }
+  #circuit { min-width: 620px; }
+}
+@media (max-width: 650px) {
+  .scroll-hint { display: block; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
