@@ -12,7 +12,7 @@
 5. Connect the other end of the resistor to the supply's − terminal.
 6. Connect the voltmeter's + terminal to the resistor end that is joined to the ammeter, and its − terminal to the other end.
 
-In the simulation, drag from one terminal to another, or select one and then the other. Select a wire to remove it.
+In the simulation, drag from one terminal to another, or select one and then the other. Select a wire to remove it. Zoom with the wheel, a pinch or the + and − buttons, or choose a part under **Look at** to read it closely.
 
 ### Readings for lab 1: unknown resistor
 

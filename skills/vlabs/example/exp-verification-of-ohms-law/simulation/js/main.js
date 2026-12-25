@@ -86,6 +86,7 @@ function removeWire(index) {
   status.notify("Wire removed", `${TERMINALS[a].label} to ${TERMINALS[b].label}`, "ready", 2500);
   update();
 }
+function setVoltage(volts) { state.volts = Kit.clamp(volts, 0, 10); $("voltage").value = state.volts; update(); }
 function toggleKey() { state.keyClosed = !state.keyClosed; update(); }
 function togglePower() { state.power = !state.power; update(); }
 
@@ -215,7 +216,7 @@ $("wire-button").addEventListener("click", () => {
   if (known < 0) connect(a, b); else removeWire(known);
 });
 $("wire-clear").addEventListener("click", () => { state.wires = []; motion.phases = []; state.selected = null; update(); });
-$("voltage").addEventListener("input", (event) => { state.volts = Number(event.target.value); update(); });
+$("voltage").addEventListener("input", (event) => setVoltage(Number(event.target.value)));
 $("length").addEventListener("input", (event) => { state.length = Number(event.target.value); update(); });
 $("power").addEventListener("click", togglePower);
 $("key").addEventListener("click", toggleKey);
@@ -240,33 +241,46 @@ $("save-csv").addEventListener("click", () => Kit.saveCSV([headings(), ...rowsFo
 $("answer-form").addEventListener("submit", checkAnswer);
 window.addEventListener("resize", drawResults);
 
-// ---------- Bench ----------
-Kit.stage($("bench"), {
-  ...BENCH,
-  hits: () => benchHits(state),
-  draw(ctx, seconds, dt) {
-    const still = Kit.reducedMotion.matches;
-    for (const part of state.placed) motion.placed[part] = still ? 1 : Math.min(1, motion.placed[part] + dt * 1.8);
-    motion.key = still ? Number(state.keyClosed) : Kit.clamp(motion.key + (state.keyClosed ? dt : -dt) * 6);
-    // Electrons drift against the conventional current. The speed is exaggerated.
-    if (!still) { state.live.wires.forEach((amps, i) => { motion.phases[i] -= amps * 14 * dt; }); motion.specimen -= state.live.specimen * 14 * dt; }
-    paintBench(ctx, state, motion, seconds, pointer);
-  },
+// ---------- Bench. makeBench is in apparatus.js, so the same experiment runs in 2D or 3D ----------
+function advance(dt) {
+  const still = Kit.reducedMotion.matches;
+  for (const part of state.placed) motion.placed[part] = still ? 1 : Math.min(1, motion.placed[part] + dt * 1.8);
+  motion.key = still ? Number(state.keyClosed) : Kit.clamp(motion.key + (state.keyClosed ? dt : -dt) * 6);
+  if (still) return;
+  // Electrons drift against the conventional current. The speed is exaggerated.
+  state.live.wires.forEach((amps, i) => { motion.phases[i] -= amps * 14 * dt; });
+  motion.specimen -= state.live.specimen * 14 * dt;
+}
+let turning = false;
+start(1);
+const bench = makeBench($("bench"), state, motion, pointer, {
+  canDrag: (id) => id in TERMINALS || id === "knob",
   onDown(id, point) {
-    if (id.startsWith("place:")) return place(id.slice(6));
-    if (id === "power") return togglePower();
-    if (id === "key") return toggleKey();
-    if (id.startsWith("wire:")) return removeWire(Number(id.slice(5)));
+    if (id === "knob") { turning = true; return; }
     if (state.selected && state.selected !== id) return connect(state.selected, id);
     state.selected = state.selected === id ? null : id;
     Object.assign(pointer, { dragging: state.selected !== null, point });
   },
-  onMove(id, point) { Object.assign(pointer, { hovered: id, point }); },
+  onMove(id, point, dx) {
+    Object.assign(pointer, { hovered: id, point });
+    if (turning && dx) setVoltage(state.volts + dx * 0.05);
+  },
   onUp(id) {
     if (pointer.dragging && id in TERMINALS && id !== state.selected) connect(state.selected, id);
-    pointer.dragging = false;
+    pointer.dragging = turning = false;
+  },
+  onTap(id) {
+    if (id.startsWith("place:")) place(id.slice(6));
+    else if (id === "power") togglePower();
+    else if (id === "key") toggleKey();
+    else if (id.startsWith("wire:")) removeWire(Number(id.slice(5)));
   },
 });
-start(1);
+for (const [part, { label }] of Object.entries(PARTS)) $("look-at").add(new Option(label, part));
+const lookAt = (part) => { $("look-at").value = part; bench.focus(part || null); };
+$("look-at").addEventListener("change", (event) => lookAt(event.target.value));
+$("zoom-in").addEventListener("click", () => bench.zoomBy(1.35));
+$("zoom-out").addEventListener("click", () => bench.zoomBy(1 / 1.35));
+$("zoom-fit").addEventListener("click", () => lookAt(""));
 setInterval(readMeters, 700); // the last digits of a real meter keep moving
 $("lab-dialog").showModal();

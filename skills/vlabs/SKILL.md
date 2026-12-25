@@ -27,6 +27,7 @@ exp-<experiment-name-in-kebab-case>/
     index.html
     css/bench.css      copied from the example
     js/kit.js          copied from the example
+    js/three.min.js    js/kit3d.js      3D only, copied from the example
     js/physics.js      js/apparatus.js      js/main.js
     images/            only if the simulation uses pictures
 ```
@@ -35,7 +36,7 @@ Do not create `references.md` or `contributors.md`; a reference goes at the end 
 
 If the repository follows the official template, the same files live in `experiment/`. If the lab has a README table of experiments, add or update the row.
 
-`SKILL_DIR/example/exp-verification-of-ohms-law/` is a finished experiment that passes every check. Look at it before you write your first one. Match its standard, and reuse its `css/bench.css` and `js/kit.js`. Do not copy its text or apparatus.
+`SKILL_DIR/example/exp-verification-of-ohms-law/` is a finished experiment that passes every check. Look at it before you write your first one. `simulation/index.html` is its 2D version and `simulation/index-3d.html` its 3D version. Match its standard, and reuse its `css/bench.css` and kits. Do not copy its text or apparatus.
 
 ## Workflow
 
@@ -43,19 +44,17 @@ Track the seven steps as a task list. Do not start a step until the one before i
 
 ### 1. Intake
 
-Read the target folder, everything the user has sent, and one finished experiment beside it. Then ask for what is still missing, **in one message**. Never ask for something you already have:
+Read the target folder, everything the user has sent, and one finished experiment beside it. Then ask these three questions **in one message**, and leave out each one that is already answered:
 
-| Ask | Only if |
-|---|---|
-| "What is the exact name of the experiment, and which lab is it for?" | the message and the folder do not say |
-| "Do you have a photo or diagram of the apparatus? I will turn it into the simulation." | no image was attached, linked or found in the folder |
-| "Describe your simulation, or say *make it on your own*." | the user has not described it or said so |
+1. **"Do you have a photo or diagram of the apparatus? I will turn it into the simulation."** Leave out if an image was attached, linked or found in the folder.
+2. **"Describe your simulation, or say *make it on your own*."** Leave out if the user has described it or said so.
+3. **"Should the simulation be 2D or 3D?"** 2D is a flat front view. 3D is an isometric view that the student can turn and zoom. Leave out only if the user has said which.
 
-Add one line: they may also send a theory, manual, book or link to work from.
+If your agent has a tool that shows questions with buttons, use it, with *2D* and *3D* as buttons. Otherwise write the questions as a numbered list.
 
-Use plain words: the user may be a student who has never used an AI agent. **If nothing in the table is missing, ask nothing and start.** "Make it on your own" answers both the image and the description: design the simulation and draw the images yourself, and do not ask again. Everything else has a default: research it, and state what you assumed.
+Use plain words: the user may be a student who has never used an AI agent. Add one line: they may also send a theory, manual, book or link. "Make it on your own" answers questions 1 and 2, but not 3. **If all three are answered, ask nothing and start.** Take the experiment's name from the request; ask for it only if the request names no topic. Everything else, such as the lab's name and level, has a default: choose it, and state what you assumed.
 
-An image the user gave is the design of the simulation. `rules/simulation.md` says how to build from it.
+An image the user gave is the design of the simulation. With no image, search the web for photos of the real apparatus and build from those. `rules/simulation.md` says how.
 
 If a file already holds the user's own text, that text is source material. Expand and correct it; never throw it away silently.
 
@@ -81,7 +80,7 @@ Write `pretest.json` and `posttest.json` from the finished `theory.md`, not from
 
 ### 6. Simulation
 
-Read `SKILL_DIR/rules/simulation.md` now, then build. The order of authority is: the user's image and description, then `procedure.md`, then the theory. The equations and constants in the code are the ones in `theory.md`.
+Read `SKILL_DIR/rules/simulation.md` now, and for 3D also `SKILL_DIR/rules/simulation-3d.md`, then build. The order of authority is: the user's image and description, then `procedure.md`, then the theory. The equations and constants in the code are the ones in `theory.md`.
 
 ### 7. Verify, and repeat until clean
 
@@ -114,6 +113,8 @@ Do not commit or push unless they ask.
 | "The user's theory is from their teacher, so it is right." | Check it against two sources anyway. |
 | "The step has a Confirm button, so it is interactive." | The student must operate the apparatus. Read `rules/simulation.md` again. |
 | "It works, the drawing can stay simple." | Put your screenshot beside the example's. Flat boxes and still pictures are not finished. |
+| "The 3D view looks fine from here." | Run `bench.check()` in every state, then turn, zoom and look at each part. |
+| "It works on my screen." | Do the play-through at phone size with touch as well. |
 | "The user's image is just for reference." | It is the design. Compare your bench with it part by part. |
 | "This reference probably exists." | Open it. Leave it out if you cannot. |
 | "The question is about the topic, so it matches the theory." | The answer must be written in a numbered section. |

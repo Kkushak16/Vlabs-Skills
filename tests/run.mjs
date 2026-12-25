@@ -36,7 +36,9 @@ const defects = [
   ["simulation/index.html", (t) => t.replace("css/bench.css", "bench.css"), /bench\.css not found/],
   ["simulation/index.html", (t) => t.replace("js/main.js", "https://cdn.example.com/x.js"), /from the network/],
   ["simulation/js/main.js", (t) => t + "\nconst = 1;\n", /syntax error/],
-  ["simulation/js/main.js", (t) => t.replace("Kit.stage(", "Object("), /nothing moves/],
+  ["simulation/js/apparatus.js", (t) => t.replace("Kit.stage(", "Object("), /nothing moves/],
+  ["simulation/index.html", (t) => t.replace(/.*name="viewport".*/, ""), /to work on a phone/],
+  ["simulation/css/bench.css", (t) => t.replaceAll("max-width", "min-width"), /no phone layout/],
   ["simulation/js/apparatus.js", (t) => t.replace(/Kit\.(metal|wood|glass|liquid|panel|gradient)\(/g, "Kit.box("), /apparatus is flat/],
 ];
 for (const [file, change, expected] of defects) {
@@ -54,6 +56,21 @@ for (const [file, change, expected] of defects) {
   } finally {
     rmSync(folder, { recursive: true, force: true });
   }
+}
+
+// The 3D page is the 2D page with other scripts, and passes as an experiment's index.html.
+const page = (file) => readFileSync(join(example, "simulation", file), "utf8");
+const scripts = /  <script src=[\s\S]*(?=<\/body>)/;
+assert.equal(page("index-3d.html").replace(scripts, ""), page("index.html").replace(scripts, ""), "index-3d.html differs from index.html");
+const solid = mkdtempSync(join(tmpdir(), "vlabs-"));
+try {
+  const copy = join(solid, name), js = join(copy, "simulation/js");
+  cpSync(example, copy, { recursive: true });
+  cpSync(join(copy, "simulation/index-3d.html"), join(copy, "simulation/index.html"));
+  rmSync(join(js, "apparatus.js"));
+  assert.equal(check(copy).code, 0, check(copy).output);
+} finally {
+  rmSync(solid, { recursive: true, force: true });
 }
 
 // A theory that used no book needs no references.
@@ -100,4 +117,4 @@ for (const file of [".codex-plugin/plugin.json", ".cursor-plugin/plugin.json", "
 for (const file of [".claude-plugin/marketplace.json", ".github/plugin/marketplace.json"]) assert.equal(manifest(file).plugins[0].version, version, file);
 assert.equal(manifest(".agents/plugins/marketplace.json").plugins[0].name, "vlabs");
 
-console.log(`PASS: example, ${defects.length} planted defects, overlap, circuit model, plugin files`);
+console.log(`PASS: example in 2D and 3D, ${defects.length} planted defects, overlap, circuit model, plugin files`);

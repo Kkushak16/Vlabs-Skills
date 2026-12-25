@@ -8,48 +8,93 @@ const Kit = (() => {
   const clamp = (value, low = 0, high = 1) => Math.min(high, Math.max(low, value));
   const ease = (t) => 1 - (1 - clamp(t)) ** 3;
 
-  // ---------- Stage: sharp canvas, animation loop, pointer in bench units ----------
+  // ---------- Stage: sharp canvas with zoom, animation loop, pointer in bench units ----------
   // draw(ctx, seconds, dt) paints a frame. hits() lists {id, x, y, w, h} or {id, x, y, r}; the last match wins.
-  function stage(canvas, { width, height, draw, hits = () => [], onDown, onMove, onUp }) {
-    const ctx = canvas.getContext("2d");
-    let hovered = null, last = 0;
-    const fit = () => {
-      const ratio = Math.max(1, window.devicePixelRatio || 1);
-      canvas.width = Math.round(canvas.clientWidth * ratio);
-      canvas.height = Math.round(canvas.clientHeight * ratio);
+  // canDrag(id): dragging this id calls onDown, onMove, onUp. Any other id calls onTap. Dragging elsewhere moves the view.
+  // Wheel or pinch zooms. focus({x, y, w, h}) shows one part closely, focus(null) the whole bench.
+  function stage(canvas, { width, height, draw, hits = () => [], canDrag = () => false, onDown, onMove, onUp, onTap }) {
+    const ctx = canvas.getContext("2d"), fingers = new Map();
+    const cam = { zoom: 1, x: width / 2, y: height / 2 }, goal = { ...cam };
+    let pressed = null, pinch = 0, last = 0;
+    const base = () => Math.min(canvas.width / width, canvas.height / height);
+    const settle = (c) => { // keeps the bench in view
+      c.zoom = clamp(c.zoom, 1, 8);
+      for (const [axis, length, pixels] of [["x", width, canvas.width], ["y", height, canvas.height]]) {
+        const half = pixels / (base() * c.zoom) / 2;
+        c[axis] = half * 2 >= length ? length / 2 : clamp(c[axis], half, length - half);
+      }
     };
     const view = () => {
-      const scale = Math.min(canvas.width / width, canvas.height / height);
-      return { scale, left: (canvas.width - width * scale) / 2, top: (canvas.height - height * scale) / 2 };
+      const scale = base() * cam.zoom;
+      return { scale, left: canvas.width / 2 - cam.x * scale, top: canvas.height / 2 - cam.y * scale };
     };
-    const toBench = (event) => {
-      const box = canvas.getBoundingClientRect(), { scale, left, top } = view();
-      return {
-        x: ((event.clientX - box.left) * (canvas.width / box.width) - left) / scale,
-        y: ((event.clientY - box.top) * (canvas.height / box.height) - top) / scale,
-      };
+    const toBench = ({ clientX, clientY }) => {
+      const area = canvas.getBoundingClientRect(), { scale, left, top } = view();
+      return { x: ((clientX - area.left) * (canvas.width / area.width) - left) / scale, y: ((clientY - area.top) * (canvas.height / area.height) - top) / scale };
+    };
+    const jump = () => { settle(goal); Object.assign(cam, goal); };
+    // Zooms and keeps the point under the finger or pointer where it is.
+    const zoomAt = (factor, at) => {
+      const before = toBench(at);
+      goal.zoom = cam.zoom * factor; goal.x = cam.x; goal.y = cam.y; jump();
+      const after = toBench(at);
+      goal.x += before.x - after.x; goal.y += before.y - after.y; jump();
+    };
+    const fit = () => {
+      const ratio = Math.min(3, Math.max(1, window.devicePixelRatio || 1));
+      canvas.width = Math.round(canvas.clientWidth * ratio);
+      canvas.height = Math.round(canvas.clientHeight * ratio);
+      if (canvas.width && canvas.height) jump();
     };
     const hitAt = ({ x, y }) => hits().findLast((h) => (h.r ? Math.hypot(x - h.x, y - h.y) <= h.r : x >= h.x && x <= h.x + h.w && y >= h.y && y <= h.y + h.h))?.id ?? null;
+    const middle = () => { const [a, b] = [...fingers.values()]; return { clientX: (a.clientX + b.clientX) / 2, clientY: (a.clientY + b.clientY) / 2, gap: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY) }; };
+    canvas.style.touchAction = "none";
     canvas.addEventListener("pointerdown", (event) => {
-      const point = toBench(event), id = hitAt(point);
-      if (id === null) return;
+      if (event.button) return;
       event.preventDefault();
       canvas.setPointerCapture(event.pointerId);
-      onDown?.(id, point);
+      fingers.set(event.pointerId, { clientX: event.clientX, clientY: event.clientY });
+      if (fingers.size === 2) { if (pressed?.drag) onUp?.(null); pressed = null; pinch = middle().gap; return; }
+      if (fingers.size > 2) return;
+      const point = toBench(event), id = hitAt(point);
+      pressed = { id, startX: event.clientX, startY: event.clientY, drag: id !== null && canDrag(id) };
+      if (pressed.drag) onDown?.(id, point);
     });
     canvas.addEventListener("pointermove", (event) => {
-      const point = toBench(event);
-      hovered = hitAt(point);
-      canvas.style.cursor = hovered === null ? "default" : "pointer";
-      onMove?.(hovered, point);
+      const before = fingers.get(event.pointerId), point = toBench(event);
+      const dx = before ? event.clientX - before.clientX : 0, dy = before ? event.clientY - before.clientY : 0;
+      const centre = fingers.size === 2 ? middle() : null;
+      if (before) fingers.set(event.pointerId, { clientX: event.clientX, clientY: event.clientY });
+      if (centre) {
+        const now = middle(), from = toBench(centre), to = toBench(now);
+        goal.x = cam.x + from.x - to.x; goal.y = cam.y + from.y - to.y; goal.zoom = cam.zoom; jump();
+        zoomAt(now.gap / (pinch || now.gap), now);
+        pinch = now.gap;
+      } else if (before && pressed && !pressed.drag) {
+        const pixels = canvas.width / canvas.getBoundingClientRect().width / view().scale;
+        Object.assign(goal, { zoom: cam.zoom, x: cam.x - dx * pixels, y: cam.y - dy * pixels }); jump();
+      } else {
+        const id = hitAt(point);
+        canvas.style.cursor = id !== null ? "pointer" : cam.zoom > 1 ? "grab" : "default";
+        onMove?.(id, point, dx);
+      }
     });
-    canvas.addEventListener("pointerup", (event) => { const point = toBench(event); onUp?.(hitAt(point), point); });
-    canvas.addEventListener("pointercancel", (event) => onUp?.(null, toBench(event)));
+    const release = (event, cancelled) => {
+      if (!fingers.delete(event.pointerId) || !pressed) return;
+      const { id, startX, startY, drag } = pressed;
+      pressed = null;
+      if (drag) onUp?.(cancelled ? null : hitAt(toBench(event)));
+      else if (!cancelled && id !== null && Math.hypot(event.clientX - startX, event.clientY - startY) < 8) onTap?.(id);
+    };
+    canvas.addEventListener("pointerup", (event) => release(event, false));
+    canvas.addEventListener("pointercancel", (event) => release(event, true));
+    canvas.addEventListener("wheel", (event) => { event.preventDefault(); zoomAt(Math.exp(-event.deltaY * 0.0015), event); }, { passive: false });
     new ResizeObserver(fit).observe(canvas);
     fit();
     const frame = (now) => {
-      const dt = Math.min(0.05, (now - last) / 1000);
+      const dt = Math.min(0.05, (now - last) / 1000), glide = reducedMotion.matches ? 1 : 1 - Math.exp(-dt * 9);
       last = now;
+      for (const key of ["zoom", "x", "y"]) cam[key] += (goal[key] - cam[key]) * glide;
       const { scale, left, top } = view();
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -58,7 +103,14 @@ const Kit = (() => {
       requestAnimationFrame(frame);
     };
     requestAnimationFrame(frame);
-    return { hovered: () => hovered };
+    return {
+      zoomBy(factor) { goal.zoom = goal.zoom * factor; settle(goal); },
+      focus(area) {
+        if (area) Object.assign(goal, { zoom: Math.min(canvas.width / area.w, canvas.height / area.h) * 0.86 / base(), x: area.x + area.w / 2, y: area.y + area.h / 2 });
+        else Object.assign(goal, { zoom: 1, x: width / 2, y: height / 2 });
+        settle(goal);
+      },
+    };
   }
 
   // ---------- Text with <sub> and <sup> ----------

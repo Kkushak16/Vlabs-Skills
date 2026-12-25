@@ -4,7 +4,9 @@ A skill for AI coding agents that builds complete [Virtual Labs](https://www.vla
 
 ![Example simulation: a laboratory bench with a DC supply, plug key, ammeter, voltmeter and nichrome wire, joined by cables with electrons moving along them](docs/example-simulation.png)
 
-*The [example experiment](skills/vlabs/example/exp-verification-of-ohms-law/) in this repository. The student sets up the bench and wires the circuit, and wrong wiring gives wrong readings, a melted fuse or a tripped supply.*
+![The same experiment in 3D: an isometric bench with the supply, key, meters and wire, joined by cables](docs/example-simulation-3d.png)
+
+*The [example experiment](skills/vlabs/example/exp-verification-of-ohms-law/) in this repository, in 2D and in 3D. The student sets up the bench and wires the circuit, and wrong wiring gives wrong readings, a melted fuse or a tripped supply.*
 
 It works in **Antigravity, Codex, GitHub Copilot, Cursor, Gemini CLI, Claude Code** and any other agent that supports [Agent Skills](https://agentskills.io/).
 
@@ -113,9 +115,13 @@ The student should measure the length, release the bob and use a stopwatch.
 The apparatus photos are in D:\photos\pendulum.
 ```
 
-The agent asks once, and only for what is missing: the name, a picture, and "Describe your simulation, or say make it on your own".
+The agent asks up to three questions, once, and skips any you have already answered:
 
-**Have a photo or diagram of the apparatus?** Attach it, or give its path. The agent rebuilds that picture as the simulation: the same parts in the same places, working.
+1. Do you have a photo or diagram of the apparatus?
+2. Describe your simulation, or say "make it on your own".
+3. 2D or 3D?
+
+**Have a photo or diagram of the apparatus?** Attach it, or give its path. The agent rebuilds that picture as the simulation: the same parts in the same places, working. **No photo?** It searches the web for pictures of the real apparatus and builds from those.
 
 ```
 /vlabs Make the experiment in this diagram: D:\photos\electrolyser.png
@@ -126,7 +132,8 @@ The agent asks once, and only for what is missing: the name, a picture, and "Des
 | You provide | Needed? | If you leave it out |
 |---|---|---|
 | Exact experiment name | Yes | The agent asks |
-| Photo or diagram of the apparatus, which becomes the simulation | Yes, or say "make it on your own" | The agent asks once; say "make it on your own" and it draws them |
+| Photo or diagram of the apparatus, which becomes the simulation | Helpful | The agent asks once, then finds reference photos on the web |
+| 2D or 3D | Yes | The agent asks |
 | Lab or course name | Helpful | The agent chooses the level and tells you |
 | Theory, lab manual, book pages or links | Helpful | The agent researches the topic from the start |
 | How the simulation should work | Helpful | It is designed from the procedure and theory |
@@ -147,8 +154,8 @@ More examples (in Codex, write `$vlabs`):
 3. **Content.** Writes the theory in original words with numbered sections, and one or two references if a book was used.
 4. **Images.** Uses yours, and draws the rest.
 5. **Quizzes.** Every answer names the theory section that contains it.
-6. **Simulation.** HTML, CSS and JavaScript only, on a white background, working offline. A realistic, animated bench that the student sets up, connects and runs, with live meters, a graph window, and CSV and PNG export.
-7. **Verify.** Runs the checker, plays the simulation through, fixes what it finds, and repeats until both are clean.
+6. **Simulation.** HTML, CSS and JavaScript only, on a white background, working offline. A realistic, animated bench that the student sets up, connects and runs, with live meters, a graph window, and CSV and PNG export. In 2D, or in 3D with an isometric view that turns. Zoom in to read any instrument. It works on phones, tablets and large screens.
+7. **Verify.** Runs the checker, plays the simulation through on a laptop and a phone size, checks a 3D bench for parts that collide or flicker, fixes what it finds, and repeats until both are clean.
 
 ## The checker
 
@@ -158,7 +165,7 @@ You can run it on any experiment, including ones made without this skill:
 node skills/vlabs/scripts/check.mjs path/to/exp-folder
 ```
 
-It reports missing or stub files, formulas that would appear as raw symbols (`H_2O`, `$V_{oc}$`), missing images, quiz errors, answers with no theory section, more than two references, unused images, broken or online links in the simulation, JavaScript syntax errors, a simulation with no motion or only flat shapes, and a background that is not white.
+It reports missing or stub files, formulas that would appear as raw symbols (`H_2O`, `$V_{oc}$`), missing images, quiz errors, answers with no theory section, more than two references, unused images, broken or online links in the simulation, JavaScript syntax errors, a simulation with no motion, only flat shapes or no phone layout, and a background that is not white.
 
 | Option | Use |
 |---|---|
@@ -183,14 +190,14 @@ All agents use the same skill, [`skills/vlabs`](skills/vlabs/). The other files 
 
 ## Contributing
 
-The rules are in [`content.md`](skills/vlabs/rules/content.md) and [`simulation.md`](skills/vlabs/rules/simulation.md). For a release, raise the version in every plugin file; the test fails if they differ. After a change, run:
+The rules are in [`content.md`](skills/vlabs/rules/content.md), [`simulation.md`](skills/vlabs/rules/simulation.md) and [`simulation-3d.md`](skills/vlabs/rules/simulation-3d.md). For a release, raise the version in every plugin file; the test fails if they differ. After a change, run:
 
 ```bash
 node tests/run.mjs
 ```
 
-It checks the example, plants 17 defects to confirm that the checker finds them, and tests the example's circuit model against hand calculation.
+It checks the example, plants 19 defects to confirm that the checker finds them, and tests the example's circuit model against hand calculation.
 
 ## License
 
-[MIT](LICENSE). This is an independent project and is not affiliated with the Virtual Labs project of the Ministry of Education, Government of India.
+[MIT](LICENSE). The 3D simulations include [three.js](https://threejs.org/), also under the MIT License. This is an independent project and is not affiliated with the Virtual Labs project of the Ministry of Education, Government of India.

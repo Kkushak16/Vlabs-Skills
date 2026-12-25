@@ -141,11 +141,21 @@ function paintBench(ctx, state, motion, seconds, pointer) {
   }
 }
 
+function makeBench(canvas, state, motion, pointer, handlers) {
+  const stage = Kit.stage(canvas, {
+    ...BENCH, ...handlers,
+    hits: () => benchHits(state),
+    draw(ctx, seconds, dt) { advance(dt); paintBench(ctx, state, motion, seconds, pointer); },
+  });
+  return { ...stage, focus: (part) => stage.focus(PARTS[part] ?? null) };
+}
+
 // Clickable areas in bench units, back to front.
 function benchHits(state) {
   const unplaced = Object.entries(PARTS).filter(([part]) => !state.placed.has(part));
   if (unplaced.length) return unplaced.map(([part, { x, y, w, h }]) => ({ id: `place:${part}`, x, y, w, h }));
   return [
+    { id: "knob", x: 110, y: 392, r: 32 },
     { id: "power", x: 164, y: 374, w: 108, h: 36 },
     { id: "key", x: 395, y: 400, w: 95, h: 72 },
     ...state.wires.flatMap((wire, i) => Array.from({ length: 25 }, (_, step) => ({ id: `wire:${i}`, r: 11, ...Kit.along(wirePath(state, wire), (step + 1) / 26) }))),

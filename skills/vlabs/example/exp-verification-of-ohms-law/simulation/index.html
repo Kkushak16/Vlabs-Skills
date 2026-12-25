@@ -69,6 +69,12 @@
       <div class="stage card">
         <canvas id="bench" role="img" aria-label="Laboratory bench. Every action on the bench is also available in the controls."></canvas>
         <div class="chips"><span class="pill" id="formula"></span></div>
+        <div class="zoom" role="group" aria-label="View">
+          <select id="look-at" aria-label="Look at"><option value="">Whole bench</option></select>
+          <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
+          <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+          <button type="button" id="zoom-fit">Reset view</button>
+        </div>
       </div>
     </main>
   </div>
